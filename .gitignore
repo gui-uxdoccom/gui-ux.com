@@ -3,3 +3,7 @@ dist/
 .DS_Store
 *.local
 .env
+
+# original photos and screenshots as supplied: they hold location data and real figures.
+# Only the prepared copies under src/pages/<slug>/images/ go in the repository.
+src/images/

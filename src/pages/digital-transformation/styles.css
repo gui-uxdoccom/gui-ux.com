@@ -1,0 +1,1331 @@
+/* /digital-transformation/ — the loud design. Rules: DESIGN.md.
+   Display: Bricolage Grotesque (variable). Body: Instrument Sans.
+   Five grounds from the colours of his CV. Every section owns its colours;
+   the page-level theme only colours the fixed header.
+   The default state of everything is the finished, still page. Motion classes
+   and GSAP only ever add to it. Static tilts use the `rotate` property so
+   GSAP's transforms stack on top. */
+
+:root {
+  --display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --body: 'Instrument Sans Variable', Helvetica, Arial, sans-serif;
+  --pad: clamp(1.1rem, 3vw, 3rem);
+  --bar: 6.1rem;
+  --heavy: 'wght' 800, 'wdth' 75, 'opsz' 96;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --bar: 4rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #06281d;
+  scroll-padding-top: var(--bar);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* grounds */
+
+.proto,
+.proto [data-theme='green'] {
+  --ground: #06281d;
+  --fg: #f3eee2;
+  --dim: #9db5a9;
+  --hot: #ffd84a;
+}
+
+.proto[data-theme='paper'],
+.proto [data-theme='paper'] {
+  --ground: #f3eee2;
+  --fg: #06281d;
+  --dim: #4f6057;
+  --hot: #0b6b4a;
+}
+
+.proto[data-theme='teal'],
+.proto [data-theme='teal'] {
+  --ground: #06303a;
+  --fg: #f3eee2;
+  --dim: #9cbdc3;
+  --hot: #ff7a3d;
+}
+
+.proto[data-theme='orange'],
+.proto [data-theme='orange'] {
+  --ground: #ff7a3d;
+  --fg: #1b0e05;
+  --dim: #4a2008;
+  --hot: #f3eee2;
+}
+
+.proto[data-theme='yellow'],
+.proto [data-theme='yellow'] {
+  --ground: #ffd84a;
+  --fg: #06281d;
+  --dim: #4f4718;
+  --hot: #06281d;
+}
+
+.proto {
+  background: var(--ground);
+  color: var(--fg);
+  font-family: var(--body);
+  font-variation-settings: 'wght' 420;
+  font-size: clamp(1.05rem, 0.92rem + 0.42vw, 1.3rem);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+.proto main [data-theme] {
+  background: var(--ground);
+  color: var(--fg);
+}
+
+.proto :focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.proto main section[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* display type, shared */
+
+.hero h1,
+.ai,
+.num,
+.count,
+.title,
+.shout,
+.statement p,
+.big,
+.badge,
+.label,
+.strip strong,
+.who strong,
+.habits h3,
+.edu strong {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* words go from grey to full colour as they are read; --r is 1 unless motion says otherwise */
+.w {
+  color: color-mix(in srgb, var(--fg) calc(var(--r, 1) * 100%), var(--dim));
+}
+
+.where {
+  font-family: var(--display);
+  font-variation-settings: 'wght' 500, 'wdth' 100, 'opsz' 14;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--dim);
+}
+
+/* intro curtain: only when motion runs, and it removes itself even if the script stalls */
+
+.intro {
+  display: none;
+}
+
+.is-moving .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  padding: var(--pad);
+  background: #ffd84a;
+  color: #06281d;
+  animation: curtain-gone 0.01s 3s forwards;
+}
+
+@keyframes curtain-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+.intro .name {
+  overflow: hidden;
+  font-family: var(--display);
+  font-variation-settings: var(--heavy);
+  font-size: clamp(3rem, 15vw, 16rem);
+  line-height: 0.9;
+}
+
+.intro .name > span {
+  display: block;
+}
+
+/* one fixed header, with its own ground, always above the content */
+
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  height: 4px;
+  background: var(--fg);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 1rem;
+  height: var(--bar);
+  padding: 0.35rem var(--pad) 0;
+  background: var(--ground);
+  color: var(--fg);
+  font-family: var(--display);
+  font-variation-settings: 'wght' 600, 'wdth' 100, 'opsz' 14;
+  font-size: 1rem;
+  line-height: 1.15;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.bar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.me {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border: 1.5px solid currentColor;
+  padding: 0 1rem;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.cta:hover {
+  background: var(--fg);
+  color: var(--ground);
+}
+
+/* on a phone the chapter index is a second row that scrolls sideways */
+.index {
+  order: 3;
+  display: flex;
+  flex: 0 0 calc(100% + 2 * var(--pad));
+  gap: 0.2rem;
+  margin: 0 calc(-1 * var(--pad));
+  padding: 0 calc(var(--pad) - 0.6rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.index::-webkit-scrollbar {
+  display: none;
+}
+
+.index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border-bottom: 3px solid transparent;
+  opacity: 0.85;
+}
+
+.index a:hover,
+.index a[aria-current] {
+  opacity: 1;
+}
+
+.index a[aria-current] {
+  border-bottom-color: currentColor;
+}
+
+@media (min-width: 900px) {
+  .bar {
+    flex-wrap: nowrap;
+    padding-top: 0;
+  }
+
+  .index {
+    order: 0;
+    flex: 0 1 auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 420px) {
+  .bar {
+    font-size: 0.92rem;
+  }
+
+  .cta {
+    padding: 0 0.7rem;
+  }
+}
+
+/* hero: a giant AI that is solid (with) or only an outline (without) */
+
+.hero {
+  position: relative;
+  height: calc(100vh - 2.5rem);
+  height: calc(100svh - 2.5rem);
+  min-height: 40rem;
+  overflow: hidden;
+}
+
+.ai {
+  position: absolute;
+  left: 4vw;
+  bottom: -0.12em;
+  display: grid;
+  font-variation-settings: 'wght' 800, 'wdth' 100, 'opsz' 96;
+  font-size: min(96vw, 44vh);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  transform-origin: 70% 80%;
+}
+
+.ai > span {
+  grid-area: 1 / 1;
+}
+
+.ai-solid {
+  color: var(--hot);
+}
+
+.ai-line {
+  color: transparent;
+  -webkit-text-stroke: max(2px, 0.004em) var(--fg);
+  visibility: hidden;
+}
+
+.is-without .ai-solid {
+  visibility: hidden;
+}
+
+.is-without .ai-line {
+  visibility: visible;
+}
+
+.hero-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5vh;
+  padding: calc(var(--bar) + 2.5vh) var(--pad) 1.6rem;
+  pointer-events: none;
+}
+
+.hero h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5vh;
+  font-variation-settings: var(--heavy);
+}
+
+.h-top {
+  display: block;
+  font-size: min(13.5vw, 15.5vh);
+  line-height: 0.88;
+  letter-spacing: -0.008em;
+  rotate: -4deg;
+  transform-origin: left top;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.08em 0.12em;
+  margin: -0.06em -0.08em -0.12em;
+}
+
+.line > span {
+  display: block;
+}
+
+.h-mid {
+  --opt: min(14vw, 10.5vh);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4vh;
+}
+
+.opt {
+  display: block;
+  padding: 0.02em 0.14em 0.1em;
+  font-size: var(--opt);
+  line-height: 0.95;
+  letter-spacing: -0.008em;
+  color: var(--ground);
+  -webkit-text-stroke: 2px var(--fg);
+}
+
+.opt-with {
+  rotate: -3deg;
+}
+
+.opt-without {
+  font-size: calc(var(--opt) * 1.55);
+  rotate: 2.5deg;
+  margin-left: 4vw;
+}
+
+.or {
+  margin-left: 1.5vw;
+  font-variation-settings: 'wght' 500, 'wdth' 100, 'opsz' 24;
+  font-size: clamp(1.1rem, 2vw, 1.8rem);
+  line-height: 1.2;
+  color: var(--dim);
+}
+
+/* the live option is a solid block */
+.hero:not(.is-without) .opt-with,
+.hero.is-without .opt-without {
+  background: var(--hot);
+  -webkit-text-stroke: 0;
+}
+
+/* who this is: above the headline on a phone, second only to it on a wide screen */
+.who {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  max-width: 24rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.who strong {
+  margin-bottom: 0.25rem;
+  font-variation-settings: 'wght' 800, 'wdth' 85, 'opsz' 48;
+  font-size: clamp(1.7rem, 3.1vw, 3rem);
+  line-height: 1;
+}
+
+@media (min-width: 900px) {
+  .ai {
+    left: auto;
+    right: 1.5vw;
+    bottom: -0.17em;
+    font-size: min(118vw, 105vh);
+  }
+
+  .hero-copy {
+    gap: 3.5vh;
+    padding-top: calc(var(--bar) + 5vh);
+  }
+
+  .hero h1 {
+    gap: 3.5vh;
+  }
+
+  .who {
+    order: 0;
+    margin-top: auto;
+    font-size: 1rem;
+  }
+}
+
+/* results at a glance: one tilted band, every number labelled */
+
+.strip {
+  position: relative;
+  z-index: 2;
+  margin-top: -2.5rem;
+  padding: 0 0 5vw;
+  background: none !important;
+}
+
+.strip ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem 1.2rem;
+  width: 106vw;
+  margin-left: -3vw;
+  padding: 2rem calc(var(--pad) + 3vw) 2.2rem;
+  background: var(--hot);
+  color: var(--ground);
+  rotate: -2deg;
+}
+
+.strip a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.strip a:focus-visible {
+  outline-color: var(--ground);
+}
+
+.strip strong {
+  font-variation-settings: var(--heavy);
+  font-size: clamp(2.3rem, 5.6vw, 6rem);
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.strip a > span {
+  max-width: 17em;
+  font-size: 1rem;
+}
+
+.strip .org {
+  font-family: var(--display);
+  font-variation-settings: 'wght' 700, 'wdth' 95, 'opsz' 14;
+  font-size: 0.9rem;
+}
+
+.strip a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+}
+
+@media (min-width: 900px) {
+  .strip ul {
+    grid-template-columns: 0.7fr 1.15fr 1fr 0.8fr;
+    column-gap: 2.5vw;
+  }
+}
+
+/* the statement: the introduction, set loud */
+
+.statement {
+  padding: clamp(3rem, 10vh, 7rem) var(--pad) clamp(5rem, 16vh, 11rem);
+}
+
+.statement p {
+  max-width: 19em;
+  font-variation-settings: 'wght' 650, 'wdth' 85, 'opsz' 60;
+  font-size: clamp(1.75rem, 4.7vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-indent: 2.6em;
+}
+
+@media (min-width: 900px) {
+  .statement p {
+    margin-left: 13vw;
+  }
+}
+
+/* rolling counters (built by the script; plain text otherwise) */
+
+.od-col {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.od-stack {
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.od-stack > span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.od-sep {
+  display: inline-block;
+  vertical-align: bottom;
+  line-height: 1;
+}
+
+.od-col.off,
+.od-sep.off {
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.od-col + .od-col,
+.od-sep + .od-col,
+.od-col + .od-sep {
+  margin-left: -0.035em;
+}
+
+/* number scenes. Phone: the number, then its caption right under it.
+   Wide: one screen each, which holds briefly while the number counts. */
+
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  overflow: hidden;
+  padding: calc(var(--bar) + 1.2rem) var(--pad) 2.5rem;
+  background: var(--ground);
+}
+
+.num,
+.count {
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge {
+  position: absolute;
+  z-index: 2;
+  right: var(--pad);
+  top: calc(var(--bar) + 1rem);
+  display: grid;
+  place-items: center;
+  width: clamp(6.2rem, 14vw, 13rem);
+  aspect-ratio: 1;
+  padding: 0.6em;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--ground);
+  font-variation-settings: var(--heavy);
+  font-size: clamp(1.05rem, 2.5vw, 2.4rem);
+  line-height: 0.95;
+  text-align: center;
+  rotate: 10deg;
+}
+
+.is-moving .badge {
+  rotate: none;
+}
+
+.caption {
+  font-family: var(--display);
+  font-variation-settings: 'wght' 500, 'wdth' 100, 'opsz' 24;
+  font-size: clamp(1.05rem, 1.7vw, 1.55rem);
+  line-height: 1.2;
+  max-width: 30em;
+}
+
+/* PIF: the reach of the work, its label set loud */
+
+.scope .num {
+  --w: 800;
+  --wd: 100;
+  --t: 1;
+  margin-top: 1.5rem;
+  font-variation-settings: 'wght' var(--w), 'wdth' var(--wd), 'opsz' 96;
+  font-size: 62vw;
+  color: color-mix(in srgb, var(--hot) calc(var(--t) * 100%), var(--dim));
+}
+
+.label {
+  position: relative;
+  font-variation-settings: var(--heavy);
+  font-size: clamp(1.9rem, 5vw, 5.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.008em;
+  rotate: -4deg;
+  transform-origin: left bottom;
+}
+
+.scope .badge {
+  font-size: clamp(0.9rem, 1.9vw, 1.9rem);
+}
+
+/* payit: two numbers on one screen */
+
+.pay {
+  --p: 100%;
+  gap: clamp(1.5rem, 5vh, 3.5rem);
+}
+
+.pay .num {
+  --w: 800;
+  --wd: 100;
+  --t: 1;
+  font-variation-settings: 'wght' var(--w), 'wdth' var(--wd), 'opsz' 96;
+  font-size: min(38vw, 30vh);
+  color: color-mix(in srgb, var(--hot) calc(var(--t) * 100%), var(--dim));
+}
+
+.rate {
+  display: grid;
+  gap: 1rem;
+}
+
+.scale {
+  position: relative;
+  height: 2.6rem;
+  border-top: 2px solid var(--dim);
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--dim);
+}
+
+.scale i {
+  position: absolute;
+  top: 0.6rem;
+  font-style: normal;
+  transform: translateX(-50%);
+}
+
+.scale i:first-of-type {
+  transform: none;
+}
+
+.scale i:last-of-type {
+  transform: translateX(-100%);
+}
+
+.trail {
+  position: absolute;
+  top: -6px;
+  left: 62.5%;
+  width: 25%;
+  height: 10px;
+  background: var(--hot);
+  transform-origin: left;
+}
+
+.dot {
+  position: absolute;
+  top: -15px;
+  left: 87.5%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  border-radius: 50%;
+  background: var(--hot);
+}
+
+.count {
+  font-variation-settings: var(--heavy);
+  font-size: min(33vw, 28vh);
+  color: var(--hot);
+}
+
+.track {
+  height: clamp(1rem, 3vh, 1.8rem);
+  margin-top: 0.6rem;
+  background: color-mix(in srgb, var(--fg) 16%, transparent);
+}
+
+.fill {
+  display: block;
+  width: max(3px, var(--p));
+  height: 100%;
+  background: var(--hot);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.35rem 0 0.7rem;
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--dim);
+}
+
+/* Etisalat: the number swells to fill the screen */
+
+.reach .num {
+  margin: 2.5rem 0 1rem;
+  font-variation-settings: 'wght' 800, 'wdth' 100, 'opsz' 96;
+  font-size: min(34vw, 70vh);
+  rotate: -4deg;
+  transform-origin: left bottom;
+}
+
+.reach .num > span {
+  display: inline-block;
+  vertical-align: bottom;
+  line-height: 1;
+}
+
+@media (min-width: 900px) {
+  .scene {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-bottom: clamp(2rem, 6vh, 4rem);
+  }
+
+  .badge {
+    right: 6vw;
+    top: calc(var(--bar) + 6vh);
+  }
+
+  .scope {
+    justify-content: space-between;
+  }
+
+  .scope .num {
+    position: absolute;
+    right: 2vw;
+    top: 50%;
+    translate: 0 -50%;
+    margin: 0;
+    font-size: min(46vw, 92vh);
+  }
+
+  .scope .badge {
+    right: auto;
+    left: 30vw;
+  }
+
+  .pay {
+    justify-content: center;
+  }
+
+  .pay .where {
+    position: absolute;
+    top: calc(var(--bar) + 1.2rem);
+    left: var(--pad);
+  }
+
+  .rate {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    column-gap: 5vw;
+  }
+
+  .pay .badge {
+    top: calc(var(--bar) + 2vh);
+    width: clamp(6.5rem, 11vw, 10rem);
+    font-size: clamp(1.1rem, 2vw, 1.9rem);
+  }
+
+  .reach .num {
+    margin: auto 0;
+  }
+
+  .reach .badge {
+    right: 3vw;
+  }
+}
+
+/* story blocks, shared by the chapters and the closing sections */
+
+.story,
+.method,
+.background {
+  padding: clamp(3.5rem, 12vh, 8rem) var(--pad);
+  overflow: hidden;
+}
+
+.title {
+  padding-left: 0.06em;
+  font-variation-settings: var(--heavy);
+  font-size: clamp(2.9rem, 11.5vw, 13rem);
+  line-height: 0.86;
+  letter-spacing: -0.008em;
+  rotate: -2.5deg;
+  transform-origin: left center;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.03em 0.14em;
+  margin: 0 0.17em -0.14em -0.03em;
+}
+
+.word {
+  display: inline-block;
+}
+
+.chip {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--fg);
+  color: var(--ground);
+  font-family: var(--display);
+  font-variation-settings: 'wght' 700, 'wdth' 90, 'opsz' 14;
+  font-size: 1rem;
+  rotate: -2deg;
+}
+
+.big {
+  max-width: 21em;
+  font-variation-settings: 'wght' 600, 'wdth' 88, 'opsz' 48;
+  font-size: clamp(1.5rem, 3.3vw, 3.7rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.result {
+  margin-top: clamp(3.5rem, 12vh, 8rem);
+}
+
+.cols {
+  display: grid;
+  gap: 3rem;
+  margin-top: clamp(3rem, 10vh, 7rem);
+}
+
+.cols p,
+.habits p {
+  max-width: 32em;
+}
+
+.cols p + p {
+  margin-top: 1em;
+}
+
+.shots {
+  position: relative;
+  margin-top: clamp(4rem, 12vh, 8rem);
+}
+
+.shot {
+  position: relative;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.s1 img,
+.solo img,
+.gate img {
+  box-shadow: 1.1vw 1.1vw 0 var(--hot);
+}
+
+.s2 img {
+  box-shadow: -1.1vw 1.1vw 0 var(--fg);
+}
+
+.shot figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: -1rem;
+  max-width: 85%;
+  padding: 0.45rem 0.75rem;
+  background: var(--fg);
+  color: var(--ground);
+  font-family: var(--display);
+  font-variation-settings: 'wght' 600, 'wdth' 95, 'opsz' 14;
+  font-size: 1rem;
+  line-height: 1.25;
+  rotate: 2deg;
+}
+
+/* the screenshot keeps its caption below, so no figure is covered */
+.solo figcaption {
+  position: relative;
+  left: 0;
+  bottom: 0;
+  display: inline-block;
+  margin-top: 1.4rem;
+}
+
+.s1,
+.solo {
+  width: 100%;
+}
+
+.s2 {
+  z-index: 2;
+  width: 74%;
+  margin: 3.5rem 0 0 auto;
+}
+
+.s2.narrow {
+  width: 60%;
+}
+
+/* still page (no script, prerender, reduced motion): the tilts are static */
+.proto:not(.is-moving) :is(.s1, .solo, .gate) {
+  rotate: -3deg;
+}
+
+.proto:not(.is-moving) .s2 {
+  rotate: 4deg;
+}
+
+@media (min-width: 900px) {
+  .result {
+    margin-left: 30vw;
+  }
+
+  .cols {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 7vw;
+    margin-left: 6vw;
+    margin-right: 10vw;
+  }
+
+  .cols > div:last-child {
+    margin-top: 3rem;
+  }
+
+  .shots {
+    height: 54vw;
+  }
+
+  .shots.one {
+    height: auto;
+  }
+
+  .shots .shot {
+    position: absolute;
+  }
+
+  .s1 {
+    left: 0;
+    top: 0;
+    width: 60vw;
+  }
+
+  .s2 {
+    right: 2vw;
+    top: 24vw;
+    width: 40vw;
+    margin: 0;
+  }
+
+  .s2.narrow {
+    top: 16vw;
+    width: 28vw;
+  }
+
+  .shots .solo {
+    position: relative;
+    width: 50vw;
+    margin-left: 5vw;
+  }
+}
+
+/* how I lead: four habits, staggered */
+
+.lead {
+  margin-top: clamp(2.5rem, 8vh, 5rem);
+}
+
+.habits {
+  display: grid;
+  gap: 3rem;
+  margin-top: clamp(3rem, 10vh, 7rem);
+}
+
+.habits h3 {
+  margin-bottom: 0.9rem;
+  max-width: 13em;
+  font-variation-settings: 'wght' 800, 'wdth' 80, 'opsz' 60;
+  font-size: clamp(1.7rem, 3.4vw, 3.6rem);
+  line-height: 0.95;
+  color: var(--hot);
+  rotate: -2deg;
+  transform-origin: left bottom;
+}
+
+@media (min-width: 900px) {
+  .lead {
+    margin-left: 30vw;
+  }
+
+  .habits {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem 7vw;
+    margin-left: 6vw;
+    margin-right: 6vw;
+  }
+
+  .habits li:nth-child(even) {
+    margin-top: 5rem;
+  }
+}
+
+/* before that, education, in brief */
+
+.before {
+  display: grid;
+  gap: 3.5rem;
+  margin-top: clamp(3.5rem, 12vh, 8rem);
+}
+
+.gate {
+  width: 78%;
+  max-width: 26rem;
+}
+
+.facts {
+  display: grid;
+  gap: 4rem;
+  margin-top: clamp(4rem, 14vh, 9rem);
+}
+
+.edu li {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0.1rem 1rem;
+  padding: 0.85rem 0;
+  border-top: 2px solid var(--fg);
+  line-height: 1.3;
+}
+
+.edu li:last-child {
+  border-bottom: 2px solid var(--fg);
+}
+
+.edu strong {
+  grid-row: span 2;
+  font-variation-settings: 'wght' 800, 'wdth' 85, 'opsz' 36;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.edu .school {
+  color: var(--dim);
+}
+
+.brief {
+  font-size: clamp(1.4rem, 2.5vw, 2.6rem);
+}
+
+@media (min-width: 900px) {
+  .before {
+    grid-template-columns: 26vw 1fr;
+    column-gap: 9vw;
+    align-items: center;
+    margin-left: 5vw;
+  }
+
+  .gate {
+    width: 100%;
+  }
+
+  .facts {
+    grid-template-columns: 1.25fr 1fr;
+    column-gap: 8vw;
+    align-items: start;
+  }
+}
+
+/* the close */
+
+.close {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(2rem, 6vh, 4rem);
+  padding: 14rem var(--pad) clamp(3rem, 8vh, 5rem);
+  overflow: hidden;
+}
+
+.seal {
+  position: absolute;
+  right: 6vw;
+  top: 3.5rem;
+  display: block;
+  width: clamp(8rem, 17vw, 16rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--ground);
+  rotate: 8deg;
+}
+
+.seal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the seal turns only while someone points at it */
+.is-moving .seal:hover svg {
+  animation: spin 9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.seal text {
+  fill: currentColor;
+  font-family: var(--display);
+  font-variation-settings: 'wght' 700, 'wdth' 90, 'opsz' 14;
+  font-size: 19px;
+}
+
+.seal::after {
+  content: '';
+  position: absolute;
+  inset: 39%;
+  border-radius: 50%;
+  background: var(--ground);
+  transition: inset 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.seal:hover::after {
+  inset: 30%;
+}
+
+.shout {
+  font-variation-settings: var(--heavy);
+  font-size: min(17.5vw, 27vh);
+  line-height: 0.86;
+  letter-spacing: -0.008em;
+  rotate: -3deg;
+  transform-origin: left bottom;
+}
+
+.close-foot {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.lede {
+  max-width: 36em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-family: var(--display);
+  font-variation-settings: 'wght' 600, 'wdth' 100, 'opsz' 14;
+}
+
+.links a {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  border: 1.5px solid currentColor;
+  padding: 0.8rem 1.2rem;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.links a:hover {
+  background: var(--fg);
+  color: var(--ground);
+}
+
+@media (min-width: 900px) {
+  .close {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: calc(var(--bar) + 2rem);
+  }
+
+  .seal {
+    top: calc(var(--bar) + 5vh);
+  }
+
+  .shout {
+    font-size: min(20vw, 27vh);
+  }
+
+  .shout .line:nth-child(2) {
+    padding-left: 7vw;
+  }
+
+  .close-foot {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+    column-gap: 4rem;
+  }
+
+  .links {
+    justify-content: flex-end;
+  }
+}
+
+@media print {
+  .bar,
+  .progress,
+  .intro {
+    display: none !important;
+  }
+}
+
+/* a long paragraph, so a size below the other loud statements */
+.before .big {
+  font-size: clamp(1.3rem, 2.2vw, 2.3rem);
+  line-height: 1.14;
+}
+
+/* the PIF sticker carries a full phrase, so it gets more room than the others */
+.scope .badge {
+  width: clamp(7.8rem, 14vw, 13rem);
+  font-size: clamp(1.1rem, 1.9vw, 1.9rem);
+}
+
+/* phone: with no name block above it, the headline takes the room */
+@media (max-width: 899px) {
+  .h-top {
+    font-size: min(17.5vw, 13vh);
+  }
+
+  .h-mid {
+    --opt: min(18vw, 10vh);
+    gap: 1vh;
+  }
+
+  .hero-copy,
+  .hero h1 {
+    gap: 3.5vh;
+  }
+}

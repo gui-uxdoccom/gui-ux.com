@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    # the dev server can exit when a file is replaced mid-read; bring it back
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+
+volumes:
+  node_modules:
