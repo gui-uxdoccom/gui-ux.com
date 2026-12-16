@@ -36,6 +36,7 @@ jobs:
           SERVER: ${{ secrets.FTP_SERVER }}
           LOGIN: ${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}
         run: |
+          [ -f dist/.htaccess ] || { echo "This build has no .htaccess; the server keeps its own."; exit 0; }
           code=0
           curl -sS --retry 3 --user "$LOGIN" "ftp://$SERVER/.htaccess" -o "$RUNNER_TEMP/htaccess" || code=$?
           if [ "$code" = 78 ]; then

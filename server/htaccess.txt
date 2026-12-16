@@ -1,4 +1,6 @@
 # Managed in the repository (public/.htaccess). Edit it there, not on the server.
+# WAITING: the server has its own .htaccess (found 2026-12-16). Add its rules
+# here first, then move this file to public/.htaccess and deploy.
 # blog.gui-ux.com may sit in a sub-folder and inherit this file,
 # so every rule names the host it applies to.
 

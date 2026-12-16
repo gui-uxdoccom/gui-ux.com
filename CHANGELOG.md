@@ -9,9 +9,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 - "Digital transformation" in the homepage menu
 - Favicon, touch icon and a 404 page
-- `public/.htaccess`: www and the old `/portfolio.html` redirect to the site,
+- `server/htaccess.txt`, not deployed yet: www and the old `/portfolio.html` redirect to the site,
   `/assets/` is cached for a year, pages are always checked for a newer version.
-  The deploy stops if the server holds an `.htaccess` that is not ours
+  The deploy refuses to overwrite an `.htaccess` that is not ours
 
 ### Changed
 - PostHog stores nothing on the device and records no session until the visitor
