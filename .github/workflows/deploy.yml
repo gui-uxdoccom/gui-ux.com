@@ -29,6 +29,27 @@ jobs:
       - name: Check build output
         run: test -f dist/index.html
 
+      # public/.htaccess holds our Apache rules. If the server has one we did
+      # not write, stop: overwriting it could break the site or the blog.
+      - name: Protect an existing .htaccess
+        env:
+          SERVER: ${{ secrets.FTP_SERVER }}
+          LOGIN: ${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}
+        run: |
+          code=0
+          curl -sS --retry 3 --user "$LOGIN" "ftp://$SERVER/.htaccess" -o "$RUNNER_TEMP/htaccess" || code=$?
+          if [ "$code" = 78 ]; then
+            echo "No .htaccess on the server yet."
+          elif [ "$code" != 0 ]; then
+            echo "::error::Could not check the server's .htaccess (curl exit $code)."
+            exit 1
+          elif grep -q "Managed in the repository (public/.htaccess)" "$RUNNER_TEMP/htaccess"; then
+            echo "The server's .htaccess is ours."
+          else
+            echo "::error::The server has its own .htaccess. Merge it into public/.htaccess first."
+            exit 1
+          fi
+
       - name: FTP Deploy
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

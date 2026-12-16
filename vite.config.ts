@@ -14,10 +14,11 @@ for (const slug of slugs) {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   // absolute, so pages in sub-folders find /assets/ (was './')
   base: '/',
-  plugins: [inspectAttr(), react()],
+  // inspectAttr writes source file paths into the markup: dev server only
+  plugins: [command === "serve" && inspectAttr(), react()],
   server: {
     port: 3000,
   },
@@ -29,4 +30,4 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
-});
+}));

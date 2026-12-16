@@ -9,6 +9,9 @@ const links = [
   { label: 'Experience', href: '#experience' },
   { label: 'Stories', href: '#stories' },
   { label: 'About', href: '#about' },
+  // a page, not a section: the one exception to the homepage freeze (2026-12-16).
+  // Between 768 and 1023 px the bar has no room for it, so it is hidden there.
+  { label: 'Digital transformation', href: '/digital-transformation/' },
 ]
 
 export default function Nav() {
@@ -32,6 +35,7 @@ export default function Nav() {
   }, [open])
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!href.startsWith('#')) return // another page: let the browser follow it
     e.preventDefault()
     setOpen(false)
     // keep the URL hash honest for shareable section links
@@ -74,7 +78,7 @@ export default function Nav() {
 
           <div className="hidden items-center gap-5 md:flex lg:gap-8">
             {links.map((l) => (
-              <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} data-cursor className="link-sweep label-caps py-2 hover:text-[hsl(var(--ink))]">
+              <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} data-cursor className={`link-sweep label-caps whitespace-nowrap py-2 hover:text-[hsl(var(--ink))] ${l.href.startsWith('#') ? '' : 'md:max-lg:hidden'}`}>
                 {l.label}
               </a>
             ))}
@@ -129,7 +133,7 @@ export default function Nav() {
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.55, ease: EASE }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[hsl(var(--ink))] px-8 pb-10 pt-28 text-[hsl(var(--paper))] md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between gap-10 overflow-y-auto bg-[hsl(var(--ink))] px-8 pb-10 pt-28 text-[hsl(var(--paper))] md:hidden"
           >
             <div>
               <motion.div

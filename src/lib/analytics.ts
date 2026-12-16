@@ -1,14 +1,25 @@
 /**
- * PostHog analytics, loaded directly (not via GTM) so GTM's measurement
- * host can't pollute the project. The library itself is dynamically imported
- * after first paint, keeping it out of the initial bundle. Dev and prerender
- * runs never init, keeping the data clean.
+ * PostHog analytics, loaded directly. Google Tag Manager must not load it too:
+ * two copies counted every visit twice until December 2026.
+ * The library is dynamically imported after first paint, keeping it out of the
+ * initial bundle. Dev and prerender runs never init, keeping the data clean.
+ *
+ * Consent: until the visitor accepts statistics cookies in the Cookiebot
+ * banner, events are sent without storing anything on the device and no
+ * session is recorded.
  */
 
 import type { PostHog } from 'posthog-js'
 
 const POSTHOG_KEY = 'phc_fmaoiyYDllZDrt4C1id3griP0PJBqxILwzSHhiWjqwi'
 const POSTHOG_HOST = 'https://eu.i.posthog.com'
+
+/** Cookiebot is loaded by Google Tag Manager, before or after this script. */
+declare global {
+  interface Window {
+    Cookiebot?: { consent?: { statistics?: boolean } }
+  }
+}
 
 let client: PostHog | null = null
 let initialised = false
@@ -17,6 +28,14 @@ const queue: Array<[string, Record<string, unknown> | undefined]> = []
 function isRealVisitor() {
   const h = window.location.hostname
   return h !== 'localhost' && h !== '127.0.0.1' && !h.endsWith('.local')
+}
+
+function consentConfig() {
+  const accepted = window.Cookiebot?.consent?.statistics === true
+  return {
+    persistence: accepted ? ('localStorage+cookie' as const) : ('memory' as const),
+    disable_session_recording: !accepted,
+  }
 }
 
 export function initAnalytics() {
@@ -34,8 +53,13 @@ export function initAnalytics() {
         capture_pageleave: true,
         autocapture: true,
         person_profiles: 'identified_only',
+        ...consentConfig(),
       })
       client = posthog
+      // the visitor answers the banner, or changes the answer later
+      const onConsent = () => posthog.set_config(consentConfig())
+      window.addEventListener('CookiebotOnAccept', onConsent)
+      window.addEventListener('CookiebotOnDecline', onConsent)
       for (const [event, props] of queue) client.capture(event, props)
       queue.length = 0
     })
@@ -66,7 +90,7 @@ export function trackProject(projectId: string, projectTitle: string, action: 'o
   track('project_engaged', { project_id: projectId, project_title: projectTitle, action })
 }
 
-/** Each section, once per session, when it actually enters the viewport. */
+/** Each section, once per page load, when it crosses the middle of the screen. */
 function trackSections() {
   const seen = new Set<string>()
   const io = new IntersectionObserver(
@@ -79,9 +103,17 @@ function trackSections() {
         }
       }
     },
-    { threshold: 0.25 },
+    // a share of the section would not do: on a phone some are many screens tall
+    { rootMargin: '-50% 0px -50% 0px' },
   )
-  document.querySelectorAll('main section[id], footer').forEach((el) => io.observe(el))
+  // React draws the page after this runs, so wait until the sections exist
+  let tries = 0
+  const observe = () => {
+    const sections = document.querySelectorAll('main section[id], footer')
+    if (sections.length) sections.forEach((el) => io.observe(el))
+    else if (tries++ < 100) setTimeout(observe, 50)
+  }
+  observe()
 }
 
 /** 25/50/75/100% milestones, once each per page load. */

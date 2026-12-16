@@ -18,14 +18,14 @@
 export const meta = {
   title: 'Guil Rodrigues — Digital transformation, with or without AI',
   description:
-    'Twenty years leading digital change at a sovereign wealth fund, the UAE’s largest bank and its largest telecom. What changed, in numbers, and how the work was done.',
+    'Digital change at a sovereign wealth fund, the UAE’s largest bank and its largest telecom: what changed, in numbers, and how the work was done.',
   canonical: 'https://gui-ux.com/digital-transformation/',
 }
 
 export const opening = {
   kicker: 'Guil Rodrigues',
   headline: 'Digital transformation, with or without AI.',
-  lede: 'For twenty years I have led digital change inside large institutions in the Gulf: a sovereign wealth fund, the UAE’s largest bank and its largest telecom. Each time I started from design thinking: the people who use the service come first, and the technology, AI included, comes second. This page sets out what changed in each, and how I work.',
+  lede: 'I have worked in digital for more than twenty years, and in the Gulf since 2012, leading change inside large institutions: a sovereign wealth fund, the UAE’s largest bank and its largest telecom. Each time I started from design thinking: the people who use the service come first, and the technology, AI included, comes second. This page sets out what changed in each, and how I work.',
   place: 'Riyadh, Saudi Arabia',
   role: 'Senior Vice President, Digital Experiences & Platforms, Public Investment Fund (PIF)',
 }
@@ -41,13 +41,13 @@ export const chapters = [
     period: '2022 – today',
     organisation: 'Public Investment Fund',
     place: 'Riyadh',
-    figures: [{ value: '3', label: 'AI tools I built myself at the Public Investment Fund' }] as Figure[],
+    figures: [{ value: '2', label: 'AI tools I built myself at the Public Investment Fund' }] as Figure[],
     title: 'A sovereign fund’s digital presence, run as a product',
     situation:
       'The Fund speaks to investors, partners, media and the public through its digital platforms, and it sits above a large and growing portfolio of companies that carry its name.',
-    work: 'I lead the team that selects, builds and runs those platforms: the corporate website, the customer data platform behind its marketing, and the checks that keep portfolio companies consistent with the Fund’s brand online. Those checks cover the websites of about 60 portfolio companies, and link checks run across more than 100. Where a task was slow and manual, we built a tool instead of buying one, and I wrote three of them myself. One, a chat assistant that answers website and search questions in plain language, is used by 80% of the Digital Experience team and by colleagues outside it. None of them had to learn an analytics tool to get an answer.',
+    work: 'I lead the team that selects, builds and runs those platforms: the corporate website, the customer data platform behind its marketing, and the checks that keep portfolio companies consistent with the Fund’s brand online. Those checks cover the websites of about 60 portfolio companies, and link checks run across more than 100. Where a task was slow and manual, we built a tool instead of buying one, and I wrote two of them myself. One, a chat assistant that answers website and search questions in plain language, is used by 80% of the Digital Experience team and by colleagues outside it. None of them had to learn an analytics tool to get an answer.',
     result:
-      'A summary of website performance reaches leadership and the digital team every week, without anyone opening an analytics tool. On the 1st of every month the Chief Marketing Officer receives a report of the figures that matter, in charts, inside the chat tool the Fund already uses. Three AI tools run in daily use, built in-house.',
+      'A summary of website performance reaches leadership and the digital team every week, without anyone opening an analytics tool. On the 1st of every month the Chief Marketing Officer receives a report of the figures that matter, in charts, inside the chat tool the Fund already uses. Two AI tools run in daily use, built in-house.',
   },
   {
     period: '2018 – 2022',
@@ -149,9 +149,9 @@ export const extras = {
   scope: {
     value: '60',
     lines: ['portfolio companies', 'kept consistent with', 'the Fund’s brand online'],
-    spoken: 'About 60 portfolio companies’ websites kept consistent with the Fund’s brand online. Three AI tools built in-house.',
+    spoken: 'About 60 portfolio companies’ websites kept consistent with the Fund’s brand online. Two AI tools built in-house.',
   },
-  stickers: { pif: '3 AI tools built in‑house', payit: 'from 3.5', etisalat: 'rated 4.6' },
+  stickers: { pif: '2 AI tools built in‑house', payit: 'from 3.5', etisalat: 'rated 4.6' },
   barNote: 'The bar is drawn to scale.',
   /** short names for the chapter index */
   index: { top: 'Opening', pif: 'PIF', payit: 'payit', etisalat: 'Etisalat', method: 'How I lead', background: 'Background', contact: 'Contact' },

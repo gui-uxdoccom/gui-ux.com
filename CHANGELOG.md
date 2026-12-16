@@ -4,6 +4,27 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-16
+
+### Added
+- "Digital transformation" in the homepage menu
+- Favicon, touch icon and a 404 page
+- `public/.htaccess`: www and the old `/portfolio.html` redirect to the site,
+  `/assets/` is cached for a year, pages are always checked for a newer version.
+  The deploy stops if the server holds an `.htaccess` that is not ours
+
+### Changed
+- PostHog stores nothing on the device and records no session until the visitor
+  accepts statistics cookies
+- `/digital-transformation/` and `llms.txt`: corrected career facts
+- Sitemap lists only this site's pages; dependencies updated
+
+### Fixed
+- `section_viewed` events, which were never sent
+
+### Removed
+- Unused UI components, and source file paths in the public HTML
+
 ## [2.0.0] - 2026-10-07
 
 A full rebuild of the site on a new platform.

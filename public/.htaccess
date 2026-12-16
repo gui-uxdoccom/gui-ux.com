@@ -1,0 +1,23 @@
+# Managed in the repository (public/.htaccess). Edit it there, not on the server.
+# blog.gui-ux.com may sit in a sub-folder and inherit this file,
+# so every rule names the host it applies to.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # one address for the site
+  RewriteCond %{HTTP_HOST} ^www\.gui-ux\.com$ [NC]
+  RewriteRule ^(.*)$ https://gui-ux.com/$1 [R=301,L]
+  # the old site's portfolio page
+  RewriteCond %{HTTP_HOST} ^gui-ux\.com$ [NC]
+  RewriteRule ^portfolio\.html$ https://gui-ux.com/ [R=301,L]
+</IfModule>
+
+<If "%{HTTP_HOST} == 'gui-ux.com'">
+  ErrorDocument 404 /404.html
+  <IfModule mod_headers.c>
+    # file names in /assets/ change with their content, so they can be kept;
+    # pages are checked for a newer version on every visit
+    Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_STATUS} == 200 && %{REQUEST_URI} =~ m#^/assets/#"
+    Header set Cache-Control "no-cache" "expr=%{CONTENT_TYPE} =~ m#^text/html#"
+  </IfModule>
+</If>
