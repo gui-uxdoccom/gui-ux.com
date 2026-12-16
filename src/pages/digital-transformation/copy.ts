@@ -103,7 +103,7 @@ export const method = {
 
 export const foundations = {
   title: 'Before that',
-  text: 'I began as a developer in Brazil and moved into design because the look and feel was what stood out to me. I would spend time aligning buttons and making sure the interface was readable. At emaratech in Dubai I led the team whose concept became the Smart Gate that passengers use at Dubai Airports today. At EOV Media I worked with the Ministry of Finance, Dubai SME and the Abu Dhabi Pension Fund.',
+  text: 'I started in Brazil in 2004 as a web trainee, designing sites in Fireworks and coding them in Dreamweaver. I went on to design interfaces at TOTVS, one of Brazil’s largest software companies, and software at HP. I moved into design because the look and feel was what stood out to me. I would spend time aligning buttons and making sure the interface was readable. At emaratech in Dubai I led the team whose concept became the Smart Gate that passengers use at Dubai Airports today. At EOV Media I worked with the Ministry of Finance, Dubai SME and the Abu Dhabi Pension Fund.',
 }
 
 export const education = {
@@ -153,6 +153,12 @@ export const extras = {
   },
   stickers: { pif: '2 AI tools built in‑house', payit: 'from 3.5', etisalat: 'rated 4.6' },
   barNote: 'The bar is drawn to scale.',
+  /** links to the rest of the site, at the foot of the page */
+  site: [
+    { label: 'Homepage', href: '/' },
+    { label: 'Blog', href: 'https://blog.gui-ux.com/' },
+  ],
+  skip: 'Skip to content',
   /** short names for the chapter index */
   index: { top: 'Opening', pif: 'PIF', payit: 'payit', etisalat: 'Etisalat', method: 'How I lead', background: 'Background', contact: 'Contact' },
 }

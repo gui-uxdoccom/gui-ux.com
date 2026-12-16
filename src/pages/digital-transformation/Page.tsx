@@ -55,10 +55,19 @@ function Title({ id, text }: { id: string; text: string }) {
   )
 }
 
+/** how wide each kind of picture is drawn, so the browser can pick a file (see .shots in styles.css) */
+const SIZES: Record<string, string> = {
+  s1: '(min-width: 900px) 60vw, 100vw',
+  s2: '(min-width: 900px) 40vw, 74vw',
+  's2 narrow': '(min-width: 900px) 28vw, 60vw',
+  'solo narrow': '(min-width: 900px) 50vw, 100vw',
+}
+
 function Shot({ plate, kind, tilt }: { plate: Plate; kind: string; tilt: number }) {
+  const look = plate.narrow ? `${kind} narrow` : kind
   return (
-    <figure className={`shot ${kind}${plate.narrow ? ' narrow' : ''}`} data-tilt={tilt}>
-      <img src={plate.src} alt={plate.alt} width={plate.width} height={plate.height} loading="lazy" decoding="async" />
+    <figure className={`shot ${look}`} data-tilt={tilt}>
+      <img src={plate.src} srcSet={plate.small && `${plate.small} 800w, ${plate.src} ${plate.width}w`} sizes={plate.small && SIZES[look]} alt={plate.alt} width={plate.width} height={plate.height} loading="lazy" decoding="async" />
       <figcaption>{plate.caption}</figcaption>
     </figure>
   )
@@ -69,7 +78,7 @@ function Chapter({ id, theme, chapter, plates, scene }: { id: string; theme: str
   const one = plates.length === 1
   return (
     <section className="chapter" id={id} data-theme={theme} data-stop={id} aria-labelledby={`${id}-title`}>
-      {scene}
+      <div className="hold">{scene}</div>
       <div className="story">
         <Title id={`${id}-title`} text={chapter.title} />
         <div className="result">
@@ -186,15 +195,8 @@ export default function Page() {
     const wide = window.matchMedia('(min-width: 900px)').matches
 
     const ctx = gsap.context(() => {
-      // intro: a short curtain, then the hero arrives. Scrolling is never locked.
-      gsap
-        .timeline()
-        .from('.intro .name > span', { yPercent: 110, duration: 0.45, ease: 'power4.out' })
-        .to('.intro', { yPercent: -100, duration: 0.7, ease: 'power4.inOut' }, 0.6)
-        .from('.ai', { yPercent: 60, scale: 0.7, duration: 1.1, ease: 'power4.out' }, 0.7)
-        .from('.hero .line > span', { yPercent: 110, duration: 0.9, ease: 'power4.out', stagger: 0.08 }, 0.85)
-        .from('.opt, .or', { xPercent: -120, duration: 0.8, ease: 'power4.out', stagger: 0.08 }, 1.05)
-        .set('.intro', { display: 'none' })
+      // the curtain and the hero's entrance are plain CSS (.motion in styles.css),
+      // so they run at once and never wait for this script
 
       // the switch flips twice as a hard cut (under five seconds of motion), then rests on "with"
       flips = gsap.timeline({ repeat: 1, delay: 2.4 }).call(flip, undefined, 1.3)
@@ -237,14 +239,16 @@ export default function Page() {
         },
       }
 
-      // set the page up from top to bottom, so every pin is measured after the ones above it
+      // set the page up from top to bottom, so every trigger is measured after the holds above it
       sections.forEach((section) => {
         qa('.scene', section).forEach((s) => {
           const kind = Object.keys(scenes).find((k) => s.classList.contains(k))!
           const tl = gsap.timeline({ paused: true })
           scenes[kind](tl, s)
-          ScrollTrigger.create({ trigger: s, start: wide ? 'top 30%' : 'top 75%', once: true, onEnter: () => tl.play() })
-          if (wide && s.offsetHeight <= window.innerHeight + 2) ScrollTrigger.create({ trigger: s, start: 'top top', end: '+=45%', pin: true })
+          // the hold is position: sticky, which the browser does not count as content jumping
+          const hold = s.parentElement!
+          if (wide && s.offsetHeight <= window.innerHeight + 2) hold.classList.add('held')
+          ScrollTrigger.create({ trigger: hold, start: wide ? 'top 30%' : 'top 75%', once: true, onEnter: () => tl.play() })
         })
 
         // paragraphs go from grey to full colour as they are read; both states pass contrast
@@ -314,6 +318,7 @@ export default function Page() {
       lenis.destroy()
       lenisRef.current = null
       ctx.revert()
+      qa('.hold').forEach((h) => h.classList.remove('held'))
       el.classList.remove('is-moving')
     }
   }, [])
@@ -345,7 +350,10 @@ export default function Page() {
       <span className="progress" aria-hidden="true" />
 
       <header className="bar">
-        <a className="me" href="#top" onClick={go('top')}>
+        <a className="skip" href="#main">
+          {extras.skip}
+        </a>
+        <a className="me" href="/">
           {opening.kicker}
         </a>
         <nav className="index" aria-label="Chapters">
@@ -360,11 +368,10 @@ export default function Page() {
         </a>
       </header>
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className="hero" id="top" data-theme="green" data-stop="top">
           <p className="ai" aria-hidden="true">
-            <span className="ai-solid">AI.</span>
-            <span className="ai-line">AI.</span>
+            <span>AI.</span>
           </p>
           <div className="hero-copy">
             <h1 aria-label={opening.headline}>
@@ -583,6 +590,16 @@ export default function Page() {
           </div>
         </section>
       </main>
+
+      <footer className="foot" data-theme="yellow">
+        <nav aria-label="The rest of the site">
+          {extras.site.map((page) => (
+            <a href={page.href} key={page.href}>
+              {page.label}
+            </a>
+          ))}
+        </nav>
+      </footer>
     </div>
   )
 }

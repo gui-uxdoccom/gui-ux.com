@@ -57,9 +57,15 @@ try {
     const indexPath = join(DIST, slug, 'index.html')
     const page = await browser.newPage()
     await page.setViewport({ width: 1440, height: 900 })
-    // standalone pages bake their still version: final numbers, nothing pinned
-    // or mid-animation. The homepage keeps its own behaviour.
-    if (slug) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
+    // standalone pages bake their still version: final numbers, nothing held
+    // or mid-animation. A page that checks __PRERENDER__ writes server HTML, which
+    // React then keeps in the visitor's browser. The homepage keeps its own behaviour.
+    if (slug) {
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
+      await page.evaluateOnNewDocument(() => {
+        window.__PRERENDER__ = true
+      })
+    }
 
     // external services (fonts, tag manager) are irrelevant to the content
     // snapshot and can hang headless runs; cut them off deterministically

@@ -4,6 +4,19 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-16
+
+### Added
+- `/digital-transformation/`: links to the homepage and blog, and a "Skip to content" link
+- `scripts/page-images.mjs` makes WebP pictures in two sizes from a page's originals
+
+### Changed
+- `/digital-transformation/` keeps its prerendered HTML instead of redrawing it, and
+  its opening is CSS, so it plays once and does not wait for the script
+- Number scenes hold with `position: sticky` instead of GSAP pins (no layout shift)
+- Larger tap targets and looser small text
+- "Before that" now covers the early years in Brazil, TOTVS and HP
+
 ## [2.1.0] - 2026-12-16
 
 ### Added

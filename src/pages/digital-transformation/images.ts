@@ -4,21 +4,29 @@
  * The assistant digest is the real layout redrawn with sample figures and no
  * organisation name; its caption says so. Captions are new words: they need
  * Guilherme's approval like the rest of the copy.
+ * The .webp files are made from images/originals/ by scripts/page-images.mjs.
  */
-import digest from './images/assistant-digest-sample.png'
-import stand from './images/payit-gitex-stand.jpg'
-import team from './images/payit-gitex-team.jpg'
-import workshop from './images/etisalat-workshop.jpg'
-import machine from './images/etisalat-payment-machine-sketch.jpg'
-import gate from './images/smart-gate-model.jpg'
+import digestSmall from './images/assistant-digest-sample-800.webp'
+import digest from './images/assistant-digest-sample-full.webp'
+import standSmall from './images/payit-gitex-stand-800.webp'
+import stand from './images/payit-gitex-stand-full.webp'
+import teamSmall from './images/payit-gitex-team-800.webp'
+import team from './images/payit-gitex-team-full.webp'
+import workshopSmall from './images/etisalat-workshop-800.webp'
+import workshop from './images/etisalat-workshop-full.webp'
+import machineSmall from './images/etisalat-payment-machine-sketch-800.webp'
+import machine from './images/etisalat-payment-machine-sketch-full.webp'
+import gate from './images/smart-gate-model-full.webp'
 
-export type Plate = { src: string; width: number; height: number; alt: string; caption: string; narrow?: boolean }
+/** `small` is the same picture 800 px wide, for phones */
+export type Plate = { src: string; small?: string; width: number; height: number; alt: string; caption: string; narrow?: boolean }
 
 /** per chapter, in chapter order */
 export const chapterPlates: Plate[][] = [
   [
     {
       src: digest,
+      small: digestSmall,
       width: 1056,
       height: 1035,
       narrow: true,
@@ -29,6 +37,7 @@ export const chapterPlates: Plate[][] = [
   [
     {
       src: stand,
+      small: standSmall,
       width: 1400,
       height: 1063,
       alt: 'The payit exhibition stand, with a banner reading “Get AED 50 off your first purchase”.',
@@ -36,6 +45,7 @@ export const chapterPlates: Plate[][] = [
     },
     {
       src: team,
+      small: teamSmall,
       width: 1400,
       height: 788,
       alt: 'Thirteen members of the payit team gathered at the stand, several in payit T-shirts.',
@@ -45,6 +55,7 @@ export const chapterPlates: Plate[][] = [
   [
     {
       src: workshop,
+      small: workshopSmall,
       width: 1400,
       height: 933,
       alt: 'A designer placing sticky notes on a glass wall during a workshop.',
@@ -52,6 +63,7 @@ export const chapterPlates: Plate[][] = [
     },
     {
       src: machine,
+      small: machineSmall,
       width: 900,
       height: 1077,
       narrow: true,

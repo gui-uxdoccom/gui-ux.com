@@ -13,6 +13,18 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2"
+      crossorigin
+    />
+    <script>
+      // before first paint: the opening animation is CSS and depends on this class
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')
+    </script>
+
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://gui-ux.com/digital-transformation/" />
     <meta property="og:title" content="Guil Rodrigues — Digital transformation, with or without AI" />

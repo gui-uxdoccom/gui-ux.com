@@ -10,7 +10,7 @@
   --display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
   --body: 'Instrument Sans Variable', Helvetica, Arial, sans-serif;
   --pad: clamp(1.1rem, 3vw, 3rem);
-  --bar: 6.1rem;
+  --bar: 6.6rem;
   --heavy: 'wght' 800, 'wdth' 75, 'opsz' 96;
 }
 
@@ -154,17 +154,18 @@ ul {
   font-family: var(--display);
   font-variation-settings: 'wght' 500, 'wdth' 100, 'opsz' 14;
   font-size: 1rem;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--dim);
 }
 
-/* intro curtain: only when motion runs, and it removes itself even if the script stalls */
+/* opening: a short curtain, then the hero arrives. All CSS, started by the
+   .motion class set in index.html, so it never waits for the script. */
 
 .intro {
   display: none;
 }
 
-.is-moving .intro {
+.motion .intro {
   position: fixed;
   inset: 0;
   z-index: 60;
@@ -173,12 +174,62 @@ ul {
   padding: var(--pad);
   background: #ffd84a;
   color: #06281d;
-  animation: curtain-gone 0.01s 3s forwards;
+  animation: curtain 0.6s 0.5s cubic-bezier(0.8, 0, 0.2, 1) forwards;
 }
 
-@keyframes curtain-gone {
+.motion .intro .name > span {
+  animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* on the inner span: GSAP moves .ai itself on scroll, and would freeze it
+   wherever this entrance had got to */
+.motion .ai > span {
+  animation: swell 0.9s 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.motion .hero .line > span {
+  animation: rise 0.8s 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.motion .hero .line + .line > span {
+  animation-delay: 0.78s;
+}
+
+.motion :is(.opt, .or) {
+  animation: slide 0.7s 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.motion .or {
+  animation-delay: 0.92s;
+}
+
+.motion .opt-without {
+  animation-delay: 0.99s;
+}
+
+@keyframes curtain {
   to {
+    translate: 0 -100%;
     visibility: hidden;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 110%;
+  }
+}
+
+@keyframes swell {
+  from {
+    translate: 0 60%;
+    scale: 0.7;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: -120% 0;
   }
 }
 
@@ -233,16 +284,39 @@ ul {
   text-decoration: none;
 }
 
+/* for keyboard users: hidden until it has focus */
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: 0.5rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1rem;
+  background: var(--fg);
+  color: var(--ground) !important;
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.proto main:focus {
+  outline: none;
+}
+
 .me {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: 3rem;
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: 3rem;
   border: 1.5px solid currentColor;
   padding: 0 1rem;
   white-space: nowrap;
@@ -277,7 +351,7 @@ ul {
 .index a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: 3rem;
   padding: 0 0.6rem;
   border-bottom: 3px solid transparent;
   opacity: 0.85;
@@ -331,7 +405,7 @@ ul {
   position: absolute;
   left: 4vw;
   bottom: -0.12em;
-  display: grid;
+  color: var(--hot);
   font-variation-settings: 'wght' 800, 'wdth' 100, 'opsz' 96;
   font-size: min(96vw, 44vh);
   line-height: 0.8;
@@ -341,25 +415,14 @@ ul {
 }
 
 .ai > span {
-  grid-area: 1 / 1;
+  display: block;
+  transform-origin: inherit;
 }
 
-.ai-solid {
-  color: var(--hot);
-}
-
-.ai-line {
+/* one element in two states: a second one would count as late main content */
+.is-without .ai {
   color: transparent;
   -webkit-text-stroke: max(2px, 0.004em) var(--fg);
-  visibility: hidden;
-}
-
-.is-without .ai-solid {
-  visibility: hidden;
-}
-
-.is-without .ai-line {
-  visibility: visible;
 }
 
 .hero-copy {
@@ -528,6 +591,7 @@ ul {
 .strip a > span {
   max-width: 17em;
   font-size: 1rem;
+  line-height: 1.5;
 }
 
 .strip .org {
@@ -609,7 +673,19 @@ ul {
 }
 
 /* number scenes. Phone: the number, then its caption right under it.
-   Wide: one screen each, which holds briefly while the number counts. */
+   Wide: one screen each, which holds briefly while the number counts:
+   the scene sticks while the empty space after it scrolls by. */
+
+.held .scene {
+  position: sticky;
+  top: 0;
+}
+
+.held::after {
+  content: '';
+  display: block;
+  height: 45vh;
+}
 
 .scene {
   position: relative;
@@ -1291,6 +1367,32 @@ ul {
   .links {
     justify-content: flex-end;
   }
+}
+
+/* the way to the rest of the site */
+
+.foot {
+  background: var(--ground);
+  color: var(--fg);
+  padding: 0 var(--pad) 1.5rem;
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--fg);
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: inherit;
+  font-family: var(--display);
+  font-variation-settings: 'wght' 600, 'wdth' 100, 'opsz' 14;
+  text-underline-offset: 0.2em;
 }
 
 @media print {

@@ -47,11 +47,14 @@ ground. On orange the accent is for picture shadows only, never text.
 
 ## Motion
 
-- The still page is the default: final numbers as plain text, nothing pinned.
+- The still page is the default: final numbers as plain text, nothing held.
   This is what loads without JavaScript, with reduced motion, and in the
   prerendered HTML. Motion is added on top by `Page.tsx`.
-- Numbers count on their own when their scene arrives (once). Pins are under
-  half a screen and skipped when the scene is taller than the window.
+- The opening (curtain, then hero) is CSS, started by the `.motion` class set in
+  index.html. It must never wait for the script, or the page opens twice.
+- Numbers count on their own when their scene arrives (once). Holds are under
+  half a screen and skipped when the scene is taller than the window. They use
+  `position: sticky`; GSAP pins count as content jumping (Core Web Vitals).
 - Paragraphs go from grey to full colour as they are read; both states pass contrast.
 - Nothing loops. The hero flips twice and rests; the seal turns only on hover.
 - Scrolling is never locked.
