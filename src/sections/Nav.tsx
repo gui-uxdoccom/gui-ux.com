@@ -4,14 +4,15 @@ import Magnetic from '@/components/Magnetic'
 import { EASE } from '@/components/Reveal'
 import { trackContact } from '@/lib/analytics'
 
-const links = [
+const links: { label: string; href: string; hide?: string }[] = [
   { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'Stories', href: '#stories' },
   { label: 'About', href: '#about' },
-  // a page, not a section: the one exception to the homepage freeze (2026-12-16).
-  // Between 768 and 1023 px the bar has no room for it, so it is hidden there.
-  { label: 'Digital transformation', href: '/digital-transformation/' },
+  // pages, not sections: the exceptions to the homepage freeze (2026-12-16).
+  // The bar has no room for them on narrower screens: hide says where (the phone menu shows both).
+  { label: 'Digital transformation', href: '/digital-transformation/', hide: 'md:max-lg:hidden' },
+  { label: 'AI transformation', href: '/ai-transformation/', hide: 'md:max-xl:hidden' },
 ]
 
 export default function Nav() {
@@ -78,7 +79,7 @@ export default function Nav() {
 
           <div className="hidden items-center gap-5 md:flex lg:gap-8">
             {links.map((l) => (
-              <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} data-cursor className={`link-sweep label-caps whitespace-nowrap py-2 hover:text-[hsl(var(--ink))] ${l.href.startsWith('#') ? '' : 'md:max-lg:hidden'}`}>
+              <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} data-cursor className={`link-sweep label-caps whitespace-nowrap py-2 hover:text-[hsl(var(--ink))] ${l.hide ?? ''}`}>
                 {l.label}
               </a>
             ))}

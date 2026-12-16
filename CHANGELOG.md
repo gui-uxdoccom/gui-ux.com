@@ -4,6 +4,18 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.3.1] - 2026-12-16
+
+### Added
+- Homepage: menu link to `/ai-transformation/` (phones, and screens from 1280 px)
+
+### Changed
+- Homepage: shorter search description
+- The structured data about Guil is the same on all three pages
+
+### Removed
+- Homepage: an outdated profile link in the footer
+
 ## [2.3.0] - 2026-12-16
 
 ### Added

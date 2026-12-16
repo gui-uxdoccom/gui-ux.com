@@ -47,9 +47,6 @@ export default function Footer() {
                 <a href="https://www.linkedin.com/in/uxguilherme/" target="_blank" rel="noreferrer" data-cursor className="link-sweep inline-block w-fit py-1.5">
                   LinkedIn ↗
                 </a>
-                <a href="https://www.toptal.com/designers/resume/guilherme-rodrigues#BQ45oY" target="_blank" rel="noreferrer" data-cursor className="link-sweep inline-block w-fit py-1.5">
-                  Hire me on Toptal ↗
-                </a>
               </div>
             </div>
           </div>
