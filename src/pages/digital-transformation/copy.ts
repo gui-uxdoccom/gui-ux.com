@@ -5,12 +5,6 @@
  * The Google Doc is the master for words; this file is what the site builds
  * from. Change words in the doc first, then sync here.
  *
- * Settled: "Guil" in the browser title; no PIF team size on the page;
- * Etisalat is described as running operations, not leading UX.
- *
- * Reader: a headhunter, board member or CEO at a government-linked entity,
- * a bank or a family group, deciding who should lead digital.
- * Rule: expertise only. Never say available, open to, hire, or name a price.
  * Every figure comes from the CV, the site data or Guilherme directly.
  * Spelling: American (program, center, recognize), as Guilherme edits.
  */
@@ -156,6 +150,7 @@ export const extras = {
   /** links to the rest of the site, at the foot of the page */
   site: [
     { label: 'Homepage', href: '/' },
+    { label: 'AI transformation', href: '/ai-transformation/' },
     { label: 'Blog', href: 'https://blog.gui-ux.com/' },
   ],
   skip: 'Skip to content',

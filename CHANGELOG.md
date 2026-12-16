@@ -4,6 +4,21 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] - 2026-12-16
+
+### Added
+- `/ai-transformation/`: one field of particles (three.js) that reshapes per chapter, with
+  three tools, lessons, background and a "Pause motion" button
+- Site name for search engines on every page, and breadcrumbs on the standalone pages
+- `llms.txt` lists the standalone pages
+
+### Changed
+- New sharing image for `/digital-transformation/`, in the style of the live page, and a
+  link from it to `/ai-transformation/`
+
+### Removed
+- The two design prototypes
+
 ## [2.2.0] - 2026-12-16
 
 ### Added

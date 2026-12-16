@@ -14,6 +14,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- OpenGraph: what LinkedIn, WhatsApp and Slack unfurl -->
+    <meta property="og:site_name" content="Guil Rodrigues" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gui-ux.com/" />
     <meta property="og:title" content="Guilherme Rodrigues — Digital Transformation & Experience Design" />
@@ -39,6 +40,14 @@
       {
         "@context": "https://schema.org",
         "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://gui-ux.com/#website",
+            "url": "https://gui-ux.com/",
+            "name": "Guil Rodrigues",
+            "alternateName": ["Guilherme Rodrigues", "gui-ux.com"],
+            "publisher": { "@id": "https://gui-ux.com/#person" }
+          },
           {
             "@type": "ProfilePage",
             "@id": "https://gui-ux.com/#profile",

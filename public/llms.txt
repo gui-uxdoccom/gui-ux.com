@@ -6,6 +6,11 @@
 
 Guilherme Rodrigues is a Brazilian designer and digital leader based in Riyadh, KSA. He moved to Dubai in 2012 and has worked across Brazil, the UAE and Saudi Arabia. He leads digital platforms and experiences at PIF, Saudi Arabia's sovereign wealth fund. His specialty is turning ambitious visions into market-ready products that deliver measurable results, using design thinking, generative AI and data-driven insight.
 
+## Pages
+
+- [Digital transformation, with or without AI](https://gui-ux.com/digital-transformation/): work at a sovereign wealth fund, the UAE's largest bank and its largest telecom: what changed, in numbers, and how it was done.
+- [AI transformation, from an executive who builds](https://gui-ux.com/ai-transformation/): AI tools Guil built himself, and what gets a whole team using AI.
+
 ## Career
 
 - Public Investment Fund (Riyadh, KSA): Senior VP, Digital Experiences & Platforms, 2022–present
