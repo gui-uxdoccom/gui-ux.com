@@ -152,6 +152,7 @@ export const extras = {
     { label: 'Homepage', href: '/' },
     { label: 'AI transformation', href: '/ai-transformation/' },
     { label: 'Blog', href: 'https://blog.gui-ux.com/' },
+    { label: 'Privacy', href: '/privacy/' },
   ],
   skip: 'Skip to content',
   /** short names for the chapter index */

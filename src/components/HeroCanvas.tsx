@@ -24,7 +24,14 @@ export default function HeroCanvas() {
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100)
     camera.position.set(0, 0, 9)
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    // No WebGL (old devices, some crawlers): leave the scene out. Uncaught, this
+    // error would make React remove the whole homepage.
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    } catch {
+      return
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
     mount.appendChild(renderer.domElement)
 

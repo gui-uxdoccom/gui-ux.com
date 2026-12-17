@@ -131,5 +131,6 @@ export const ui = {
     { label: 'Homepage', href: '/' },
     { label: 'Digital transformation', href: '/digital-transformation/' },
     { label: 'Blog', href: 'https://blog.gui-ux.com/' },
+    { label: 'Privacy', href: '/privacy/' },
   ],
 }

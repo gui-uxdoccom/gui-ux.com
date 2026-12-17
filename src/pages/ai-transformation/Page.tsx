@@ -290,7 +290,7 @@ export default function Page() {
           <h1 id="headline" aria-label={hero.headline.join(' ')}>
             {hero.headline.map((line, i) => (
               <span className={['line', 'line hollow', 'line solid'][i]} aria-hidden="true" key={line}>
-                <span>{line}</span>
+                <span>{line}</span>{' '}
               </span>
             ))}
           </h1>

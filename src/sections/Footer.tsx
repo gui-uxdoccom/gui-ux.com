@@ -16,7 +16,7 @@ export default function Footer() {
             <MaskReveal>Have a vision?</MaskReveal>
             <MaskReveal delay={0.12}>
               <span className="md:inline-flex md:items-center md:gap-4">
-                Let's make it
+                <span className="inline-block">Let's make it{' '}</span>
                 <motion.span
                   className="ml-3 text-[hsl(var(--verde-bright))] md:ml-4"
                   whileHover={{ rotate: -4 }}
@@ -63,8 +63,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between text-[12px] uppercase tracking-[0.2em] text-[hsl(var(--paper)/0.6)]">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-[12px] uppercase tracking-[0.2em] text-[hsl(var(--paper)/0.6)]">
           <span>© {new Date().getFullYear()} Guilherme Rodrigues</span>
+          <a href="/privacy/" data-cursor className="link-sweep inline-block py-1.5">
+            Privacy
+          </a>
           <span>Designed with intent</span>
         </div>
       </div>

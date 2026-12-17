@@ -75,6 +75,18 @@ export default function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
   const canvasOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0])
 
+  // the 3D scene starts once the browser has drawn the words and has time to spare
+  const [scene, setScene] = useState(false)
+  useEffect(() => {
+    const start = () => setScene(true)
+    if (!('requestIdleCallback' in window)) {
+      const timer = setTimeout(start, 1200)
+      return () => clearTimeout(timer)
+    }
+    const id = requestIdleCallback(start, { timeout: 2500 })
+    return () => cancelIdleCallback(id)
+  }, [])
+
   const nameControls = useAnimationControls()
   useEffect(() => {
     nameControls.start('enter')
@@ -85,7 +97,7 @@ export default function Hero() {
       {/* abstract 3D sculpture: behind the words, moving with the scroll */}
       <motion.div style={{ opacity: canvasOpacity }} className="pointer-events-none absolute inset-0 z-0 opacity-40 lg:opacity-100">
         <Suspense fallback={null}>
-          <HeroCanvas />
+          {scene && <HeroCanvas />}
         </Suspense>
       </motion.div>
 
@@ -102,41 +114,42 @@ export default function Hero() {
 
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
           <div>
-            {/* the name stays the visual anchor; the semantic h1 below carries the claim */}
-            <div
-              onMouseEnter={() => nameControls.start('wave')}
-              aria-label="Guilherme Rodrigues"
-              className="font-display text-[13.5vw] font-light leading-[0.98] tracking-[-0.02em] sm:text-[11vw] lg:text-[7.2vw]"
-            >
-              <span className="mask-line">
-                <span className="block whitespace-nowrap">
-                  <AnimatedWord word="Guilherme" delay={0.15} controls={nameControls} />
+            {/* one h1: the name, then the claim */}
+            <h1 aria-label="Guilherme Rodrigues. Translating complex technology into seamless experiences that drive results.">
+              <span
+                onMouseEnter={() => nameControls.start('wave')}
+                className="block font-display text-[13.5vw] font-light leading-[0.98] tracking-[-0.02em] sm:text-[11vw] lg:text-[7.2vw]"
+              >
+                <span className="mask-line">
+                  <span className="block whitespace-nowrap">
+                    <AnimatedWord word="Guilherme" delay={0.15} controls={nameControls} />{' '}
+                  </span>
+                </span>
+                <span className="mask-line">
+                  <span className="block whitespace-nowrap">
+                    <AnimatedWord word="Rodrigues" delay={0.32} controls={nameControls} />
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      animate={{ scale: [1, 1.35, 1] }}
+                      transition={{ scale: { duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: 1.6 } }}
+                      className="ml-[0.02em] inline-block text-[hsl(var(--verde))]"
+                    >
+                      .
+                    </motion.span>{' '}
+                  </span>
                 </span>
               </span>
-              <span className="mask-line">
-                <span className="block whitespace-nowrap">
-                  <AnimatedWord word="Rodrigues" delay={0.32} controls={nameControls} />
-                  <motion.span
-                    initial={{ scale: 0 }}
-                    animate={{ scale: [1, 1.35, 1] }}
-                    transition={{ scale: { duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: 1.6 } }}
-                    className="ml-[0.02em] inline-block text-[hsl(var(--verde))]"
-                  >
-                    .
-                  </motion.span>
-                </span>
-              </span>
-            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65, duration: 0.9, ease: EASE }}
-              className="mt-8 max-w-2xl font-display text-2xl font-light leading-[1.25] text-[hsl(var(--ink))] md:mt-10 md:text-4xl md:leading-[1.2]"
-            >
-              Translating complex technology into seamless experiences that{' '}
-              <span className="text-[hsl(var(--verde))]">drive results.</span>
-            </motion.h1>
+              <motion.span
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.65, duration: 0.9, ease: EASE }}
+                className="mt-8 block max-w-2xl font-display text-2xl font-light leading-[1.25] text-[hsl(var(--ink))] md:mt-10 md:text-4xl md:leading-[1.2]"
+              >
+                Translating complex technology into seamless experiences that{' '}
+                <span className="text-[hsl(var(--verde))]">drive results.</span>
+              </motion.span>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 24 }}

@@ -17,6 +17,7 @@ export function MaskReveal({ children, delay = 0, className }: { children: React
         transition={{ duration: 0.9, delay, ease: EASE }}
       >
         {children}
+        {/* keeps the lines apart in the page text; it has no width on screen */}{' '}
       </motion.span>
     </span>
   )

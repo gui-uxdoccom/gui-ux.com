@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { FadeUp } from '@/components/Reveal'
 import { experience } from '@/data/content'
 import { EASE } from '@/components/Reveal'
@@ -9,7 +9,7 @@ function ExperienceRow({ i, open, onToggle }: { i: number; open: boolean; onTogg
   return (
     <FadeUp delay={Math.min(i * 0.05, 0.3)}>
       <div className="border-b border-white/15">
-        <button onClick={onToggle} data-cursor className="group grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-4 py-6 text-left md:grid-cols-[48px_minmax(0,1.2fr)_minmax(0,1.5fr)_auto_24px] md:gap-6 md:py-7 lg:grid-cols-[56px_minmax(0,1.1fr)_minmax(0,1.6fr)_auto_32px] lg:gap-8">
+        <button onClick={onToggle} aria-expanded={open} aria-controls={`role-${r.index}`} data-cursor className="group grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-4 py-6 text-left md:grid-cols-[48px_minmax(0,1.2fr)_minmax(0,1.5fr)_auto_24px] md:gap-6 md:py-7 lg:grid-cols-[56px_minmax(0,1.1fr)_minmax(0,1.6fr)_auto_32px] lg:gap-8">
           <span className="label-caps text-[hsl(var(--verde-bright))]">({r.index})</span>
           <span className="min-w-0">
             <span className="block truncate font-display text-xl font-light leading-[1.15] transition-colors duration-300 group-hover:text-[hsl(var(--verde-bright))] md:text-2xl">
@@ -30,25 +30,26 @@ function ExperienceRow({ i, open, onToggle }: { i: number; open: boolean; onTogg
           </motion.span>
         </button>
 
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.5, ease: EASE }}
-              className="overflow-hidden"
-            >
-              <div className="grid gap-4 pb-8 md:grid-cols-[48px_1fr] md:gap-6 lg:grid-cols-[56px_1fr] lg:gap-8">
-                <span className="hidden md:block" />
-                <div className="max-w-3xl">
-                  <p className="mb-2 font-display text-lg font-light text-[hsl(var(--verde-bright))] md:hidden">{r.title}</p>
-                  <p className="text-[15px] leading-relaxed text-[hsl(var(--paper)/0.68)]">{r.description}</p>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* closed rows stay in the page, hidden, so every chapter is in the HTML */}
+        <motion.div
+          id={`role-${r.index}`}
+          initial={false}
+          animate={
+            open
+              ? { height: 'auto', opacity: 1, visibility: 'visible' }
+              : { height: 0, opacity: 0, transitionEnd: { visibility: 'hidden' } }
+          }
+          transition={{ duration: 0.5, ease: EASE, visibility: { duration: 0 } }}
+          className="overflow-hidden"
+        >
+          <div className="grid gap-4 pb-8 md:grid-cols-[48px_1fr] md:gap-6 lg:grid-cols-[56px_1fr] lg:gap-8">
+            <span className="hidden md:block" />
+            <div className="max-w-3xl">
+              <p className="mb-2 font-display text-lg font-light text-[hsl(var(--verde-bright))] md:hidden">{r.title}</p>
+              <p className="text-[15px] leading-relaxed text-[hsl(var(--paper)/0.68)]">{r.description}</p>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </FadeUp>
   )

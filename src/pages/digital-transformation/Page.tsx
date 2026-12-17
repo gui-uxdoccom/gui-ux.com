@@ -48,7 +48,7 @@ function Title({ id, text }: { id: string; text: string }) {
     <h2 className="title" id={id} aria-label={text}>
       {text.split(' ').map((word, i) => (
         <span className="mask" aria-hidden="true" key={i}>
-          <span className="word">{word}</span>
+          <span className="word">{word}</span>{' '}
         </span>
       ))}
     </h2>
@@ -377,16 +377,20 @@ export default function Page() {
             <h1 aria-label={opening.headline}>
               <span className="h-top" aria-hidden="true">
                 <span className="line">
-                  <span>Digital</span>
+                  <span>Digital</span>{' '}
                 </span>
                 <span className="line">
-                  <span>transformation,</span>
+                  <span>transformation,</span>{' '}
                 </span>
               </span>
               <span className="h-mid" aria-hidden="true">
-                <span className="opt opt-with">with</span>
-                <span className="or">or</span>
-                <span className="opt opt-without">without</span>
+                <span className="opt opt-with">with{' '}</span>
+                <span className="or">or{' '}</span>
+                <span className="opt opt-without">without{' '}</span>
+              </span>
+              {/* the giant "AI." above is drawn outside the heading; this keeps the word in its text */}
+              <span className="sr" aria-hidden="true">
+                AI.
               </span>
             </h1>
           </div>
@@ -436,7 +440,7 @@ export default function Page() {
                 <span className="sr">{extras.scope.spoken}</span>
                 {extras.scope.lines.map((line) => (
                   <span className="line" aria-hidden="true" key={line}>
-                    <span>{line}</span>
+                    <span>{line}</span>{' '}
                   </span>
                 ))}
               </p>
@@ -573,7 +577,7 @@ export default function Page() {
           <h2 className="shout" id="contact-title" aria-label={contact.title}>
             {['Start a', 'conversation'].map((line) => (
               <span className="line" aria-hidden="true" key={line}>
-                <span>{line}</span>
+                <span>{line}</span>{' '}
               </span>
             ))}
           </h2>

@@ -4,6 +4,24 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.4.0] - 2026-12-17
+
+### Added
+- `/privacy/`: what the site records, which cookies it sets and how to have data deleted,
+  linked from every footer
+- Homepage: the 2026 General Management Program under education
+
+### Changed
+- Homepage: the name is part of the main heading, and all eight job descriptions are in
+  the page's HTML instead of being added when a row opens
+- Homepage: new search title, "Guilherme (Guil) Rodrigues — Digital & AI Transformation"
+- Homepage: fonts come from this site, not from Google, and the 3D scene starts after the text
+- Homepage: Etisalat Design Studio text says "ran the operations"; American spelling
+
+### Fixed
+- Homepage went blank in browsers without WebGL; now only the 3D scene is left out
+- Headings keep the spaces between their words when a search engine or AI tool reads them
+
 ## [2.3.1] - 2026-12-16
 
 ### Added

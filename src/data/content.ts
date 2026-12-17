@@ -81,7 +81,7 @@ export const projects: Project[] = [
     year: '2016 – 2018',
     tags: ['Team Leadership', 'Digital Transformation', 'E-commerce'],
     description:
-      'I led UX and operations of a 42-person studio: service, interaction and visual designers, content strategists and creative technologists. Together we delivered the digital transformation program covering etisalat.ae, e-commerce, the My Etisalat app and the payment machines, plus the first redesign of Smiles.',
+      'I ran the operations of a 42-person studio: service, interaction and visual designers, content strategists and creative technologists. Together we delivered the digital transformation program covering etisalat.ae, e-commerce, the My Etisalat app and the payment machines, plus the first redesign of Smiles.',
     impact: 'Smiles reached ~1.2M users, 4.6★ on the App Store',
     hue: 'from-[#3d1420] via-[#7a2440] to-[#260a12]',
     monogram: 'st.',
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     year: '–',
     tags: ['Mining Tech', 'Prototyping', 'End-to-end'],
     description:
-      'CoreCase sells eco-friendly boxes for mining companies. We digitised the whole process of recording mineral extraction in the field, with an end-to-end flow and functional prototypes that show the full solution, from on-ground to warehouse to back-office admin.',
+      'CoreCase sells eco-friendly boxes for mining companies. We digitized the whole process of recording mineral extraction in the field, with an end-to-end flow and functional prototypes that show the full solution, from on-ground to warehouse to back-office admin.',
     impact: 'Details upon request',
     hue: 'from-[#2b2b26] via-[#4d4d42] to-[#1a1a16]',
     monogram: 'cc.',
@@ -162,7 +162,7 @@ export const experience: Role[] = [
     period: 'Jun 2012 – Sep 2014',
     duration: '2.3 yrs',
     description:
-      'I joined as Information Architect and became UX Lead nine months later. My team created solutions for key government organisations in Dubai. The big one: a new design and experience for the Dubai Smart Gate, built together with Dubai Airports and technical suppliers. That concept is the foundation of the gates you use at the airport today.',
+      'I joined as Information Architect and became UX Lead nine months later. My team created solutions for key government organizations in Dubai. The big one: a new design and experience for the Dubai Smart Gate, built together with Dubai Airports and technical suppliers. That concept is the foundation of the gates you use at the airport today.',
   },
   {
     index: '06',
@@ -192,7 +192,7 @@ export const experience: Role[] = [
     period: 'Dec 2006 – Aug 2009',
     duration: '2.8 yrs',
     description:
-      'My first chapter. I planned and modelled e-commerce and back-office web systems with a team of VB.NET developers, front-end developers and database analysts, while reporting operations, team allocation and project status directly to management.',
+      'My first chapter. I planned and modeled e-commerce and back-office web systems with a team of VB.NET developers, front-end developers and database analysts, while reporting operations, team allocation and project status directly to management.',
   },
 ]
 
@@ -247,6 +247,7 @@ export const marqueeSkills = [
 ]
 
 export const education = [
+  { year: '2026', title: 'General Management Program', school: 'University of Cambridge Judge Business School' },
   { year: '2025', title: 'Executive Development Program', school: 'Wharton' },
   { year: '2024', title: 'Leading AI & Digital Transformation', school: 'INSEAD' },
   { year: '2023', title: 'Cultivating Creative Collaboration', school: 'IDEO U' },

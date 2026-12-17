@@ -18,7 +18,7 @@ export default function About() {
             <FadeUp delay={0.2} className="mt-8 max-w-xl space-y-5 text-[15px] leading-relaxed text-[hsl(var(--ink-soft))]">
               <p>
                 From UX design to strategic digital transformation, what I really do is bring people together. My job
-                is bridging cutting-edge technology and human-centred design, so businesses grow through real customer
+                is bridging cutting-edge technology and human-centered design, so businesses grow through real customer
                 insight.
               </p>
               <p>
