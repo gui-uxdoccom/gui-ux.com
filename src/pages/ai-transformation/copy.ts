@@ -1,6 +1,6 @@
 /**
  * All words for /ai-transformation/.
- * Master: Google Doc "ai-transformation — page copy (round 2)", synced 2026-12-16; Caramelo link added 2026-12-20.
+ * Master: Google Doc "ai-transformation — page copy (round 2)", synced 2026-12-16; Caramelo link and closing lines changed 2026-12-20.
  * Search title and description live here and must match the <head> of ai-transformation/index.html.
  */
 
@@ -40,7 +40,7 @@ export const chapters: Chapter[] = [
       'So I put the answers where people already were: the team chat. You ask Caramelo how a page did last week, and it tells you, in a sentence, with the number behind it.',
       'A summary now lands with leadership every week, and on the 1st of each month the Chief Marketing Officer gets the figures that matter, in charts, in the same chat.',
       'It costs about $3 to $5 a month to run. Compare that with training people on an analytics tool and the time they’d spend in it just to see visits between two dates. Caramelo answers in seconds.',
-      'I did not run a training program or send a launch email. It’s UX: people will use what they know or are familiar with. That’s why people started using it. There was nothing new to learn.',
+      'I did not run a training program or send a launch email. It’s UX: people will use what they know or are familiar with. You talk to it the way you’d talk to a colleague, so there was nothing new to learn. Getting people to come back took longer.',
     ],
     caption: 'The weekly summary as it arrives in chat. Sample data.',
     link: {
