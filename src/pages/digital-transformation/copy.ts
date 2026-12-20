@@ -10,7 +10,7 @@
  */
 
 export const meta = {
-  title: 'Guil Rodrigues — Digital transformation, with or without AI',
+  title: 'Digital Transformation Leader, Gulf & Brazil — Guil Rodrigues',
   description:
     'Digital change at a sovereign wealth fund, the UAE’s largest bank and its largest telecom: what changed, in numbers, and how the work was done.',
   canonical: 'https://gui-ux.com/digital-transformation/',
@@ -120,10 +120,33 @@ export const about = {
 
 export const contact = {
   title: 'Start a conversation',
-  text: 'If you are working through a transformation and want to compare notes or exchange thoughts, write to me.',
+  text: 'If you are working through a transformation and want to compare notes or exchange thoughts, write to me. Alongside my role at the Fund, I take on a limited number of advisory engagements: transformation reviews, AI adoption programs and executive workshops. I am based in Riyadh and work with companies across the GCC and remotely.',
   email: 'contact@gui-ux.com',
   linkedin: 'https://www.linkedin.com/in/uxguilherme/',
   button: 'Start a conversation',
+}
+
+/** the page’s questions, word for word the FAQPage schema in index.html */
+export const faq = {
+  title: 'Questions, answered',
+  items: [
+    {
+      q: 'How long does digital transformation take to show results?',
+      a: 'Weeks, when the measure is right. At payit, the wallet of the UAE’s largest bank, the app rating moved from 3.5 to 4.5 within 30 days, mostly by listening to customers and fixing what they tripped over, not by shipping new features.',
+    },
+    {
+      q: 'Do you need AI for digital transformation?',
+      a: 'No. The payit turnaround used none: journey mapping, a Voice of the Customer program and clearer error messages did the work. AI earns its place when it removes a slow, manual job, like checking 60 portfolio company websites by hand, which a tool now does at the Public Investment Fund.',
+    },
+    {
+      q: 'What is a Voice of the Customer program?',
+      a: 'A standing habit of collecting what customers say (app reviews, support calls, social media), scoring it with measures like NPS and CSAT, and closing the loop with each customer. At payit it ran on Medallia connected to Zendesk, and it fed the roadmap instead of a report nobody read.',
+    },
+    {
+      q: 'Is Guil Rodrigues available for advisory work?',
+      a: 'Yes. Alongside his role as Senior VP of Digital Experiences & Platforms at the Public Investment Fund, Guil takes on a limited number of advisory engagements: digital and AI transformation reviews, AI adoption programs and executive workshops. He is based in Riyadh and works with companies across the GCC and remotely.',
+    },
+  ],
 }
 
 /**
@@ -151,10 +174,12 @@ export const extras = {
   site: [
     { label: 'Homepage', href: '/' },
     { label: 'AI transformation', href: '/ai-transformation/' },
+    { label: 'Advisory', href: '/advisory/' },
     { label: 'Blog', href: 'https://blog.gui-ux.com/' },
     { label: 'Privacy', href: '/privacy/' },
+    { label: 'llms.txt', href: '/llms.txt' },
   ],
   skip: 'Skip to content',
   /** short names for the chapter index */
-  index: { top: 'Opening', pif: 'PIF', payit: 'payit', etisalat: 'Etisalat', method: 'How I lead', background: 'Background', contact: 'Contact' },
+  index: { top: 'Opening', pif: 'PIF', payit: 'payit', etisalat: 'Etisalat', method: 'How I lead', background: 'Background', faq: 'Questions', contact: 'Contact' },
 }

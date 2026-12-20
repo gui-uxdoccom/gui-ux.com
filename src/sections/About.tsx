@@ -1,5 +1,5 @@
 import { SectionHead, FadeUp, MaskReveal } from '@/components/Reveal'
-import { education, languages, skillGroups } from '@/data/content'
+import { advisoryNote, education, faqs, languages, skillGroups } from '@/data/content'
 
 export default function About() {
   return (
@@ -26,6 +26,7 @@ export default function About() {
                 AI-driven world. If I have a superpower, it's this: translating complex technology into seamless
                 experiences that drive results. Turning ambitious visions into market-ready MVPs with immediate ROI.
               </p>
+              <p>{advisoryNote}</p>
               <p>
                 Off the clock, I'm probably riding the Globe of Death, restoring a classic car, or chasing the perfect
                 cup of coffee.
@@ -77,6 +78,18 @@ export default function About() {
             </FadeUp>
           </div>
         </div>
+
+        <FadeUp className="mt-20 lg:mt-28">
+          <div className="label-caps mb-8">Questions, answered</div>
+          <dl className="divide-y divide-[hsl(var(--line))] border-y border-[hsl(var(--line))]">
+            {faqs.map((f) => (
+              <div key={f.q} className="grid gap-3 py-6 md:grid-cols-[1fr_1.6fr] md:gap-10">
+                <dt className="font-display text-xl font-light leading-snug">{f.q}</dt>
+                <dd className="text-[15px] leading-relaxed text-[hsl(var(--ink-soft))]">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </FadeUp>
       </div>
     </section>
   )

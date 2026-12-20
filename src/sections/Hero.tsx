@@ -114,9 +114,15 @@ export default function Hero() {
 
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
           <div>
-            {/* one h1: the name, then the claim */}
-            <h1 aria-label="Guilherme Rodrigues. Translating complex technology into seamless experiences that drive results.">
+            {/* one h1: the name, then the claim. The full text sits in a
+                visually hidden span so crawlers and LLMs read it intact; the
+                animated letters are decorative. */}
+            <h1>
+              <span className="sr-only">
+                Guilherme Rodrigues. Translating complex technology into seamless experiences that drive results.
+              </span>
               <span
+                aria-hidden="true"
                 onMouseEnter={() => nameControls.start('wave')}
                 className="block font-display text-[13.5vw] font-light leading-[0.98] tracking-[-0.02em] sm:text-[11vw] lg:text-[7.2vw]"
               >
@@ -141,6 +147,7 @@ export default function Hero() {
               </span>
 
               <motion.span
+                aria-hidden="true"
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.65, duration: 0.9, ease: EASE }}

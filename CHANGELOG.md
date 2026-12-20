@@ -4,6 +4,22 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.5.0] - 2026-12-20
+
+### Added
+- `/advisory/`: what an advisory engagement covers, who it helps and how it works, linked
+  from the homepage menu and every page's footer except `/privacy/`
+- Questions and answers on the homepage, `/digital-transformation/`, `/ai-transformation/`
+  and `/advisory/`, with matching structured data
+- Structured data about Guil: image, description, occupation, education and languages
+- `llms.txt`: availability and the advisory page; linked from the page footers
+
+### Changed
+- New search titles on the homepage, `/digital-transformation/` and `/ai-transformation/`,
+  and a new homepage search description
+- Main headings carry their full text in the HTML instead of in a label only
+- `/ai-transformation/`: the Caramelo chapter says how the assistant works underneath
+
 ## [2.4.2] - 2026-12-20
 
 ### Changed

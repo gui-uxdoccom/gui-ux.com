@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { trackContact } from '@/lib/analytics'
-import { about, chapters, contact, education, extras, foundations, method, opening } from './copy'
+import { about, chapters, contact, education, extras, faq, foundations, method, opening } from './copy'
 import { chapterPlates, gatePlate, type Plate } from './images'
 import { makeOdometer } from './odometer'
 
@@ -374,7 +374,11 @@ export default function Page() {
             <span>AI.</span>
           </p>
           <div className="hero-copy">
-            <h1 aria-label={opening.headline}>
+            {/* the full headline sits in a visually hidden span so crawlers and
+                LLMs read it intact; the animated words (and the giant "AI."
+                drawn above the heading) are decorative */}
+            <h1>
+              <span className="sr">{opening.headline}</span>
               <span className="h-top" aria-hidden="true">
                 <span className="line">
                   <span>Digital</span>{' '}
@@ -387,10 +391,6 @@ export default function Page() {
                 <span className="opt opt-with">with{' '}</span>
                 <span className="or">or{' '}</span>
                 <span className="opt opt-without">without{' '}</span>
-              </span>
-              {/* the giant "AI." above is drawn outside the heading; this keeps the word in its text */}
-              <span className="sr" aria-hidden="true">
-                AI.
               </span>
             </h1>
           </div>
@@ -559,6 +559,18 @@ export default function Page() {
               <Words className="big brief" text={about.text} />
             </div>
           </div>
+        </section>
+
+        <section className="faq" id="faq" data-theme="paper" data-stop="faq" aria-labelledby="faq-title">
+          <Title id="faq-title" text={faq.title} />
+          <ul className="qa">
+            {faq.items.map((item) => (
+              <li key={item.q}>
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="close" id="contact" data-theme="yellow" data-stop="contact" aria-labelledby="contact-title">

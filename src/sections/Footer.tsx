@@ -44,8 +44,14 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="label-caps !text-[hsl(var(--paper)/0.65)]">Elsewhere</div>
               <div className="flex flex-col gap-2 text-sm">
+                <a href="/advisory/" data-cursor className="link-sweep inline-block w-fit py-1.5">
+                  Advisory
+                </a>
                 <a href="https://www.linkedin.com/in/uxguilherme/" target="_blank" rel="noreferrer" data-cursor className="link-sweep inline-block w-fit py-1.5">
                   LinkedIn ↗
+                </a>
+                <a href="/llms.txt" data-cursor className="link-sweep inline-block w-fit py-1.5">
+                  llms.txt
                 </a>
               </div>
             </div>

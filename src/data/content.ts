@@ -258,6 +258,29 @@ export const education = [
 
 export const languages = ['Português', 'English', 'Español', 'Italiano']
 
+export const advisoryNote =
+  "Alongside my role at PIF, I take on a limited number of advisory engagements: transformation reviews, AI adoption programs and executive workshops. I'm based in Riyadh and work with companies across the GCC and remotely."
+
+// visible in the About section and repeated in the homepage FAQPage schema
+export const faqs = [
+  {
+    q: 'Is Guil Rodrigues available for advisory work?',
+    a: 'Yes. Alongside his role as Senior VP of Digital Experiences & Platforms at the Public Investment Fund, Guil takes on a limited number of advisory engagements: digital and AI transformation reviews, AI adoption programs and executive workshops. He is based in Riyadh and works with companies across the GCC and remotely.',
+  },
+  {
+    q: 'What does a digital transformation executive actually do?',
+    a: "Sets the direction for how a company serves its customers online, chooses the platforms, builds the team and owns the results. At the Public Investment Fund that means the corporate website, the customer data platform behind its marketing, and brand consistency across about 60 portfolio companies. At First Abu Dhabi Bank it meant taking the payit wallet's app rating from 3.5 to 4.5 in 30 days.",
+  },
+  {
+    q: 'What is the difference between a fractional executive and an advisor?',
+    a: 'A fractional executive holds an ongoing, part-time leadership seat inside your company. An advisor is brought in for defined work: a review, a program, a series of workshops. Guil works in the advisory model, which suits companies that want senior guidance on a specific problem without adding a permanent role.',
+  },
+  {
+    q: 'How do you get a company to adopt AI?',
+    a: 'Put the AI where people already work instead of asking them to learn a new tool. Guil built a chat assistant that answers website and analytics questions in plain language inside the team chat his company already used. 80% of the team now uses it, no training program needed, and it costs $3 to $5 a month to run.',
+  },
+]
+
 export const stats = [
   { value: 20, suffix: '+', label: 'Years in digital' },
   { value: 1.2, suffix: 'M', label: 'Users reached', decimals: 1 },

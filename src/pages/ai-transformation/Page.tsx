@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { trackContact } from '@/lib/analytics'
-import { background, chapters, contact, hero, lessons, ui, type Chapter } from './copy'
+import { background, chapters, contact, faq, hero, lessons, ui, type Chapter } from './copy'
 import { plates, type Plate } from './images'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -287,7 +287,8 @@ export default function Page() {
 
       <main id="main" tabIndex={-1}>
         <section className="hero" id="top" data-shape="0" aria-labelledby="headline">
-          <h1 id="headline" aria-label={hero.headline.join(' ')}>
+          <h1 id="headline">
+            <span className="sr">{hero.headline.join(' ')}</span>
             {hero.headline.map((line, i) => (
               <span className={['line', 'line hollow', 'line solid'][i]} aria-hidden="true" key={line}>
                 <span>{line}</span>{' '}
@@ -334,6 +335,18 @@ export default function Page() {
               ))}
             </ul>
           </div>
+        </section>
+
+        <section className="faq" id="faq" data-stop="faq" data-cover aria-labelledby="faq-title">
+          <h2 id="faq-title">{faq.title}</h2>
+          <ul>
+            {faq.items.map((item) => (
+              <li key={item.q}>
+                <h3>{item.q}</h3>
+                <p className="body">{item.a}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="close" id="contact" data-shape="5" data-stop="contact" aria-labelledby="contact-title">

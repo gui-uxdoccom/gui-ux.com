@@ -13,6 +13,7 @@ const links: { label: string; href: string; hide?: string }[] = [
   // The bar has no room for them on narrower screens: hide says where (the phone menu shows both).
   { label: 'Digital transformation', href: '/digital-transformation/', hide: 'md:max-lg:hidden' },
   { label: 'AI transformation', href: '/ai-transformation/', hide: 'md:max-xl:hidden' },
+  { label: 'Advisory', href: '/advisory/', hide: 'md:max-xl:hidden' },
 ]
 
 export default function Nav() {
