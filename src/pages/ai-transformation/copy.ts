@@ -1,6 +1,6 @@
 /**
  * All words for /ai-transformation/.
- * Master: Google Doc "ai-transformation — page copy (round 2)", synced 2026-12-16.
+ * Master: Google Doc "ai-transformation — page copy (round 2)", synced 2026-12-16; Caramelo link added 2026-12-20.
  * Search title and description live here and must match the <head> of ai-transformation/index.html.
  */
 
@@ -43,6 +43,10 @@ export const chapters: Chapter[] = [
       'I did not run a training program or send a launch email. It’s UX: people will use what they know or are familiar with. That’s why people started using it. There was nothing new to learn.',
     ],
     caption: 'The weekly summary as it arrives in chat. Sample data.',
+    link: {
+      href: 'https://blog.gui-ux.com/ai-stuff/how-to-get-a-team-to-use-ai/',
+      text: 'Read how it failed first, and what fixed it',
+    },
   },
   {
     id: 'brand-monitor',

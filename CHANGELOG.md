@@ -4,6 +4,11 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.4.1] - 2026-12-20
+
+### Added
+- `/ai-transformation/`: the Caramelo chapter links to the blog post on how it failed first and what fixed it
+
 ## [2.4.0] - 2026-12-17
 
 ### Added
