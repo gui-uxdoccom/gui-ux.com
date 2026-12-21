@@ -8,7 +8,7 @@
 export const meta = {
   title: 'Digital & AI Transformation Advisory — Guil Rodrigues',
   description:
-    'Digital & AI transformation advisory by Guil Rodrigues: transformation reviews, AI adoption programs and executive workshops, across the GCC and remotely.',
+    'Advisory engagements from a digital & AI transformation executive with 20+ years in the Gulf: transformation reviews, AI adoption programs and executive workshops. Based in Riyadh, working across the GCC and remotely.',
 }
 
 export const opening = {
@@ -108,7 +108,7 @@ export const faq = {
     },
     {
       q: 'Is Guil Rodrigues available for advisory work?',
-      a: 'Yes. Alongside his role as Senior VP of Digital Experiences & Platforms at the Public Investment Fund, Guil takes on a limited number of advisory engagements: digital and AI transformation reviews, AI adoption programs and executive workshops. He is based in Riyadh and works with companies across the GCC and remotely.',
+      a: 'Yes, Guil takes on a limited number of advisory engagements: UX, Design, Digital and AI transformation reviews, AI adoption programs and executive workshops. He is based in Riyadh and works with companies across the GCC and remotely.',
     },
   ],
 }

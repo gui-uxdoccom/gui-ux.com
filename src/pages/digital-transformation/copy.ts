@@ -120,7 +120,7 @@ export const about = {
 
 export const contact = {
   title: 'Start a conversation',
-  text: 'If you are working through a transformation and want to compare notes or exchange thoughts, write to me. Alongside my role at the Fund, I take on a limited number of advisory engagements: transformation reviews, AI adoption programs and executive workshops. I am based in Riyadh and work with companies across the GCC and remotely.',
+  text: 'If you are working through a transformation and want to compare notes or exchange thoughts, write to me. I take on a limited number of advisory engagements: transformation reviews, AI adoption programs and executive workshops. I am based in Riyadh and work with companies across the GCC and remotely.',
   email: 'contact@gui-ux.com',
   linkedin: 'https://www.linkedin.com/in/uxguilherme/',
   button: 'Start a conversation',
@@ -144,7 +144,7 @@ export const faq = {
     },
     {
       q: 'Is Guil Rodrigues available for advisory work?',
-      a: 'Yes. Alongside his role as Senior VP of Digital Experiences & Platforms at the Public Investment Fund, Guil takes on a limited number of advisory engagements: digital and AI transformation reviews, AI adoption programs and executive workshops. He is based in Riyadh and works with companies across the GCC and remotely.',
+      a: 'Yes, Guil takes on a limited number of advisory engagements: UX, Design, Digital and AI transformation reviews, AI adoption programs and executive workshops. He is based in Riyadh and works with companies across the GCC and remotely.',
     },
   ],
 }

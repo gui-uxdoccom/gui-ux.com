@@ -136,7 +136,7 @@ export const faq = {
     },
     {
       q: 'Is Guil Rodrigues available for advisory work?',
-      a: 'Yes. Alongside his role as Senior VP of Digital Experiences & Platforms at the Public Investment Fund, Guil takes on a limited number of advisory engagements: digital and AI transformation reviews, AI adoption programs and executive workshops. He is based in Riyadh and works with companies across the GCC and remotely.',
+      a: 'Yes, Guil takes on a limited number of advisory engagements: UX, Design, Digital and AI transformation reviews, AI adoption programs and executive workshops. He is based in Riyadh and works with companies across the GCC and remotely.',
     },
   ],
 }
