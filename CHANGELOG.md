@@ -4,6 +4,11 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.5.1] - 2026-12-27
+
+### Changed
+- Homepage: the "AI stuff" card points to the newest post, on how an AI assistant failed first and what fixed it
+
 ## [2.5.0] - 2026-12-20
 
 ### Added
