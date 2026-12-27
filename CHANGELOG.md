@@ -4,6 +4,12 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.5.4] - 2026-12-28
+
+### Fixed
+- Search descriptions for the homepage and `/advisory/`: the 20+ years cover the whole career in digital, not the Gulf alone
+- `llms.txt`: the advisory paragraph matches the pages
+
 ## [2.5.3] - 2026-12-28
 
 ### Changed

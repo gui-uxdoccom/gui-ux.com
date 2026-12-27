@@ -8,7 +8,7 @@
 export const meta = {
   title: 'Digital & AI Transformation Advisory — Guil Rodrigues',
   description:
-    'Advisory engagements from a digital & AI transformation executive with 20+ years in the Gulf: transformation reviews, AI adoption programs and executive workshops. Based in Riyadh, working across the GCC and remotely.',
+    'Advisory engagements from a digital & AI transformation executive with 20+ years in digital: transformation reviews, AI adoption programs and executive workshops. Based in Riyadh, working across the GCC and remotely.',
 }
 
 export const opening = {
