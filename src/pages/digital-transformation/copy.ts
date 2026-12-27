@@ -82,7 +82,7 @@ export const method = {
     },
     {
       title: 'Fail fast: ideate, create, test, iterate, repeat',
-      text: 'A rough model people can touch settles arguments a document cannot. For the Dubai Smart Gate, we tested the machine with passengers in styrofoam before manufacturing or developing anything.',
+      text: 'A rough model people can touch settles arguments a document cannot. For the Dubai Smart Gate, we tested the machine with people in styrofoam before manufacturing or developing anything.',
     },
     {
       title: 'Build small before you buy big: the agile way',
