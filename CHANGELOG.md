@@ -4,6 +4,13 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.5.3] - 2026-12-28
+
+### Changed
+- Advisory wording on the homepage, `/advisory/`, `/digital-transformation/` and `/ai-transformation/`: the answer on advisory work now lists UX and design reviews and no longer names the current role
+- Search descriptions for the homepage and `/advisory/`
+- `llms.txt`: advisory reviews include design
+
 ## [2.5.2] - 2026-12-27
 
 ### Fixed
