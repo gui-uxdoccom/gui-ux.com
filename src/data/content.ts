@@ -299,8 +299,8 @@ export const blogTopics = [
     index: '01',
     title: 'AI stuff',
     body: 'Honest takes on where AI fits with us humans. Vibe coding adventures, co-creation with machines, and what we should never offload to the bots.',
-    postTitle: 'To me, AI is 50/50',
-    postUrl: 'https://blog.gui-ux.com/ai-stuff/to-me-ai-is-50-50/',
+    postTitle: 'My AI assistant failed at first. Now 80% of the team uses it.',
+    postUrl: 'https://blog.gui-ux.com/ai-stuff/how-to-get-a-team-to-use-ai/',
   },
   {
     index: '02',
