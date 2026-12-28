@@ -1000,6 +1000,15 @@ ul {
   max-width: 32em;
 }
 
+.habits .out {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.75rem 0;
+  font-weight: 600;
+  color: var(--hot);
+  text-underline-offset: 0.25em;
+}
+
 /* questions, answered */
 
 .faq .qa {

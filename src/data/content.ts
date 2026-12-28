@@ -54,8 +54,8 @@ export const projects: Project[] = [
     description:
       'The second generation of the smart gate for Dubai Airports, from product design to the passenger inflow experience. We built styrofoam mockups to test the interface and the new machine housing. Yes, styrofoam. That concept became the foundation for the gates running at the airport today.',
     impact: 'Foundation for the gates in operation at DXB today',
-    link: 'https://www.dropbox.com/s/qmo5m8492mr215o/Smartgate.pdf',
-    linkLabel: 'Case study (PDF)',
+    link: 'https://blog.gui-ux.com/design-ux/prototyping-the-dubai-smart-gate-in-styrofoam/',
+    linkLabel: 'Read the story',
     hue: 'from-[#1c3a4d] via-[#2a5a74] to-[#122633]',
     monogram: 'sg.',
   },

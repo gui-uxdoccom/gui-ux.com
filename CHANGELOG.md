@@ -4,6 +4,12 @@ All notable changes to gui-ux.com are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.5.5] - 2026-12-29
+
+### Changed
+- Homepage: the Dubai Smart Gate project links to its blog post instead of the PDF
+- `/digital-transformation/`: the "Fail fast" habit links to the Smart Gate blog post
+
 ## [2.5.4] - 2026-12-28
 
 ### Fixed

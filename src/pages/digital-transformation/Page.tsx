@@ -530,6 +530,11 @@ export default function Page() {
               <li key={point.title}>
                 <h3>{point.title}</h3>
                 <Words text={point.text} />
+                {'link' in point && point.link && (
+                  <a className="out" href={point.link.href} target="_blank" rel="noopener">
+                    {point.link.text}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

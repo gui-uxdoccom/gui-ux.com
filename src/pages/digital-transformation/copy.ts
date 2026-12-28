@@ -83,6 +83,7 @@ export const method = {
     {
       title: 'Fail fast: ideate, create, test, iterate, repeat',
       text: 'A rough model people can touch settles arguments a document cannot. For the Dubai Smart Gate, we tested the machine with people in styrofoam before manufacturing or developing anything.',
+      link: { href: 'https://blog.gui-ux.com/design-ux/prototyping-the-dubai-smart-gate-in-styrofoam/', text: 'Read the styrofoam story' },
     },
     {
       title: 'Build small before you buy big: the agile way',
